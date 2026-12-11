@@ -590,9 +590,17 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (!image.isShown() || image.getAlpha() <= 0 || image.getDrawable() == null
-                    || !isInside(image, owner)) {
+            if (image.getAlpha() <= 0 || image.getDrawable() == null) {
                 return false;
+            }
+            // Shown up to the owner only, which is being drawn: a page that slides out, as the home
+            // feed while a channel opened from it slides in, is hidden but still drawn.
+            View view = image;
+            while (view != owner) {
+                if (view == null || view.getVisibility() != View.VISIBLE) {
+                    return false;
+                }
+                view = view.getParent() instanceof View parent ? parent : null;
             }
             getRectIn(owner, image, candidateRect);
             return candidateRect.contains(Math.round(badge.centerX()), Math.round(badge.centerY()))
