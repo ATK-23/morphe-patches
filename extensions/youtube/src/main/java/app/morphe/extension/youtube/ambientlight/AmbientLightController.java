@@ -109,7 +109,7 @@ public final class AmbientLightController {
         FULLSCREEN_ONLY
     }
 
-    private static final long CAPTURE_INTERVAL_MS = 66;
+    private static final long CAPTURE_INTERVAL_MS = 16;
 
     /**
      * Fewer captures of the video, for less work. Each new light then comes in over the one before it in
@@ -139,7 +139,7 @@ public final class AmbientLightController {
     private static final BatterySaving BATTERY_SAVING = ENABLED
             ? Settings.ENHANCED_AMBIENT_MODE_BATTERY_SAVING.get() : BatterySaving.OFF;
 
-    private static final long STILL_CAPTURE_INTERVAL_MS = 500;
+    private static final long STILL_CAPTURE_INTERVAL_MS = 16;
     /** Failed captures in a row after which capturing slows down, as with DRM protected video. */
     private static final int CAPTURE_FAILURES_BEFORE_BACKOFF = 8;
     private static final long FAILED_CAPTURE_INTERVAL_MS = 1_000;
@@ -2205,9 +2205,11 @@ public final class AmbientLightController {
      * from what most captures agree is the picture. A wrong guess only changes the colors a
      * little. A dark scene only makes the picture look smaller, so it does not count against it.
      */
-    private static void updateBars() {
+        private static void updateBars() {
+        if (true) return;
         int[] seen = AmbientLightMath.pictureBounds(readbackPixels, READBACK_WIDTH, READBACK_HEIGHT);
         if (seen == null) return;
+
 
         if (drawnLayout == null) {
             barsCandidate = null;
