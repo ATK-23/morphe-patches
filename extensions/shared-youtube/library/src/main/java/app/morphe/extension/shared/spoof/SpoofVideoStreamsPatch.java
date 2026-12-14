@@ -24,9 +24,11 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -37,6 +39,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.SavedVideo.OfflineStateAction;
 import app.morphe.extension.shared.innertube.SavedVideo.SavedPlayerResponse;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.MediaHttpHeader;
 import app.morphe.extension.shared.patches.MediaHttpRequest;
 import app.morphe.extension.shared.settings.AppLanguage;
 import app.morphe.extension.shared.settings.Setting;
@@ -756,14 +759,27 @@ public class SpoofVideoStreamsPatch {
             MediaHttpRequest requestToStart = request;
             byte[] body = request.patch_getBody();
             if (body != null) {
-                // The other TV clients that use SABR are the same client on another device.
-                if (ClientType.TV_SABR.clientName.equals(urlClient)) {
-                    byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
-                    requestToStart = request.patch_withBodyAndHeaders(
-                            SabrRequestBody.replaceClientInfo(body, clientInfo), request.patch_getHeaders());
-                } else if (ClientType.MWEB.clientName.equals(urlClient)
-                        || ClientType.WEB.clientName.equals(urlClient)) {
-                    requestToStart = WebsiteStream.onMediaRequest(request, uri, body, callbacks, getLocaleOverride());
+                byte[] message = body;
+                try {
+                    // The app can compress the body, and then sends it with a gzip content encoding header.
+                    // The new body is compressed again, so it still matches the header.
+                    final boolean compressed = SabrRequestBody.isGzip(body);
+                    message = SabrRequestBody.readMessage(body);
+                    // The other TV clients that use SABR are the same client on another device.
+                    if (ClientType.TV_SABR.clientName.equals(urlClient)) {
+                        byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
+                        byte[] newMessage = SabrRequestBody.replaceClientInfo(message, clientInfo);
+                        requestToStart = request.patch_withBodyAndHeaders(
+                                compressed ? SabrRequestBody.compress(newMessage) : newMessage,
+                                request.patch_getHeaders());
+                    } else if (ClientType.MWEB.clientName.equals(urlClient)
+                            || ClientType.WEB.clientName.equals(urlClient)) {
+                        requestToStart = WebsiteStream.onMediaRequest(request, uri, message, compressed,
+                                callbacks, getLocaleOverride());
+                    }
+                } catch (IOException ex) {
+                    // The request is started as the app made it.
+                    logUnreadableBody(urlClient, request, body, message, ex);
                 }
             }
 
@@ -774,6 +790,45 @@ public class SpoofVideoStreamsPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onMediaRequest failure", ex);
             return request;
+        }
+    }
+
+    /**
+     * If a media request body that could not be read was logged as an error.
+     * Later ones are only debug logged, since each request of the video would show a toast.
+     */
+    private static volatile boolean unreadableBodyLogged;
+
+    /**
+     * @param bodyMessage The body, decompressed if it is compressed and could be decompressed.
+     */
+    private static void logUnreadableBody(@Nullable String urlClient, MediaHttpRequest request,
+                                          byte[] body, byte[] bodyMessage, IOException ex) {
+        StringBuilder builder = new StringBuilder("Could not read SABR request body, url client: ")
+                .append(urlClient).append(", headers:");
+        ArrayList<?> headers = request.patch_getHeaders();
+        if (headers != null) {
+            for (Object header : headers) {
+                MediaHttpHeader httpHeader = (MediaHttpHeader) header;
+                String name = httpHeader.patch_getName();
+                builder.append(' ').append(name);
+                // Only these values are logged, since other headers can have account data.
+                if ("content-type".equalsIgnoreCase(name) || "content-encoding".equalsIgnoreCase(name)) {
+                    builder.append('=').append(httpHeader.patch_getValue());
+                }
+            }
+        }
+        if (SabrRequestBody.isGzip(body)) {
+            builder.append(", gzip bytes: ").append(body.length);
+        }
+        builder.append(", ").append(SabrRequestBody.describeFields(bodyMessage));
+        String message = builder.toString();
+
+        if (unreadableBodyLogged) {
+            Logger.printDebug(() -> message);
+        } else {
+            unreadableBodyLogged = true;
+            Logger.printException(() -> message, ex);
         }
     }
 
