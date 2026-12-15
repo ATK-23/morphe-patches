@@ -181,6 +181,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<ThumbnailOption> DEARROW_THUMBNAIL_PLAYER = new EnumSetting<>("morphe_dearrow_thumbnail_player", ThumbnailOption.ORIGINAL);
     public static final EnumSetting<ThumbnailOption> DEARROW_THUMBNAIL_SEARCH = new EnumSetting<>("morphe_dearrow_thumbnail_search", ThumbnailOption.ORIGINAL);
     public static final StringSetting DEARROW_API_URL = new StringSetting("morphe_dearrow_api_url", "https://dearrow-thumb.ajay.app/api/v1/getThumbnail", true, new DeArrowThumbnailsAvailability());
+    public static final BooleanSetting DEARROW_ANONYMIZE = new BooleanSetting("morphe_dearrow_anonymize", FALSE, false, "morphe_dearrow_anonymize_user_dialog_message", new DeArrowAvailability());
     public static final BooleanSetting DEARROW_CONNECTION_TOAST = new BooleanSetting("morphe_dearrow_connection_toast", TRUE, new DeArrowAvailability());
     public static final EnumSetting<ThumbnailStillTime> DEARROW_THUMBNAIL_STILLS_TIME = new EnumSetting<>("morphe_dearrow_thumbnail_stills_time", ThumbnailStillTime.MIDDLE, new StillImagesAvailability());
     public static final BooleanSetting DEARROW_UNBLUR_THUMBNAILS = new BooleanSetting("morphe_dearrow_unblur_thumbnails", FALSE, new ReplacedThumbnailsAvailability());
@@ -249,6 +250,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting PLAYBACK_SPEED_CHANNEL_WHITELIST_FLYOUT_MENU = new BooleanSetting("morphe_playback_speed_channel_whitelist_flyout_menu", FALSE);
     public static final EnumSetting<QueueType> QUEUE_TYPE = new EnumSetting<>("morphe_queue_type", QueueType.NATIVE);
     public static final StringSetting LOCAL_QUEUE_ITEMS = new StringSetting("morphe_local_queue_items", "", false, ImportExport.EXCLUDE);
+    public static final StringSetting LOCAL_QUEUE_PLAYED_ITEMS = new StringSetting("morphe_local_queue_played_items", "", false, ImportExport.EXCLUDE);
     public static final BooleanSetting NATIVE_QUEUE_FETCH_ON_SCROLL = new BooleanSetting("morphe_native_queue_fetch_on_scroll", FALSE, new NativeQueueAvailability());
     public static final BooleanSetting NATIVE_QUEUE_THUMBNAIL_BUTTON = new BooleanSetting("morphe_native_queue_thumbnail_button", FALSE, true, new NativeQueueAvailability());
     public static final BooleanSetting NATIVE_QUEUE_THUMBNAIL_SWAP_ACTIONS = new BooleanSetting("morphe_native_queue_thumbnail_swap_actions", FALSE, parentsAll(parent(NATIVE_QUEUE_THUMBNAIL_BUTTON), new NativeQueueAvailability()));
@@ -677,6 +679,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting COMMUNITY_CAPTIONS = new BooleanSetting(
             "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
+    public static final BooleanSetting CAPTIONS_IN_MINIPLAYER = new BooleanSetting("morphe_captions_in_miniplayer", TRUE);
     public static final BooleanSetting STABLE_CAPTION_BLOCKS = new BooleanSetting("morphe_stable_caption_blocks", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting DUAL_CAPTIONS_ENABLED = new BooleanSetting("morphe_dual_captions_enabled", TRUE);

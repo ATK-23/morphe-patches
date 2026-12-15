@@ -607,6 +607,10 @@ public final class FlyoutUtils {
      */
     private static final byte[] LOCKUP_ELEMENT_BYTES = getAsciiBytes("lockup.e");
     /**
+     * Template of the classic cards, drawn by RenderNext when they have no description either.
+     */
+    private static final byte[] CLASSIC_LOCKUP_ELEMENT_BYTES = getAsciiBytes("video_lockup_with_attachment.e");
+    /**
      * Content type of a card of the new feed layout that is a video,
      * and not a playlist, a mix or a Short.
      */
@@ -919,6 +923,29 @@ public final class FlyoutUtils {
                 addFlyoutElementsWhenShown(popupWindow, contentView);
             }
         }, 0);
+    }
+
+    /**
+     * Adds a draw listener to the window of a Litho list while the list is in a window,
+     * as the app does with its own draw listener of the list.
+     * The app creates a list for every feed, page and menu while it is open,
+     * so a listener kept after the list leaves its window keeps the list in memory.
+     */
+    public static void addListDrawListener(RecyclerView list, ViewTreeObserver.OnDrawListener listener) {
+        list.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override
+            public void onViewAttachedToWindow(@NonNull View view) {
+                view.getViewTreeObserver().addOnDrawListener(listener);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View view) {
+                view.getViewTreeObserver().removeOnDrawListener(listener);
+            }
+        });
+        if (list.isAttachedToWindow()) {
+            list.getViewTreeObserver().addOnDrawListener(listener);
+        }
     }
 
     public static void dismissFlyout() {
@@ -1981,22 +2008,35 @@ public final class FlyoutUtils {
 
     /**
      * The cards of the new feed layout have no description to find the video by,
-     * and the buffer of their menu is the element of the card.
+     * and the buffer of their menu is the element of the card. The classic cards
+     * have no description either when RenderNext draws them, and their element
+     * has no lockup model, so the lockup check alone misses them.
      *
      * @return The video of the card, or an empty string if the buffer is not of the card
      *         of a video, such as the card of a playlist or a mix.
      */
     private static String getLockupVideoId(byte[] buffer) {
-        if (byteIndexOf(buffer, LOCKUP_ELEMENT_BYTES) < 0) {
+        if (byteIndexOf(buffer, LOCKUP_ELEMENT_BYTES) < 0
+                && byteIndexOf(buffer, CLASSIC_LOCKUP_ELEMENT_BYTES) < 0) {
             return "";
         }
         try {
             ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
-            if (!model.hasLockupModel()) {
+            if (model.hasLockupModel()) {
+                LockupViewModel card = model.getLockupModel().getViewModel().getLockupViewModel();
+                return card.getContentType() == LOCKUP_CONTENT_TYPE_VIDEO ? card.getContentId() : "";
+            }
+            if (!model.hasVideoWithContextModel()) {
                 return "";
             }
-            LockupViewModel card = model.getLockupModel().getViewModel().getLockupViewModel();
-            return card.getContentType() == LOCKUP_CONTENT_TYPE_VIDEO ? card.getContentId() : "";
+
+            var thumbnail = model.getVideoWithContextModel().getData().getVideoData().getThumbnail();
+            // Playlists and mixes link their first video, so their thumbnail is not the card's video.
+            // A single classic card's buffer has no other video thumbnail, unlike a shelf.
+            if (thumbnail.getIsPlaylist() || thumbnail.getIsMix() || !thumbnail.getVideoCountText().isEmpty()) {
+                return "";
+            }
+            return getFlyoutThumbnailVideoId();
         } catch (InvalidProtocolBufferException ex) {
             Logger.printDebug(() -> "Flyout buffer is not an element", ex);
             return "";
