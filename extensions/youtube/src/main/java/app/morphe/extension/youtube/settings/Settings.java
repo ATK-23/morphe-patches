@@ -13,8 +13,13 @@ import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour
 import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour.SKIP_AUTOMATICALLY;
 import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour.SKIP_AUTOMATICALLY_ONCE;
 
+import android.app.Activity;
 import android.os.Build;
 import android.util.Pair;
+
+import androidx.annotation.Nullable;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -107,8 +112,10 @@ import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch.DownloadAct
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
-import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
-import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
+import app.morphe.extension.youtube.patches.captions.CaptionLanguageChoices;
+import app.morphe.extension.youtube.patches.captions.CaptionSettingsMigration;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.CaptionVisibility.ManualVisibility;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
@@ -417,6 +424,13 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting UNGROUP_NOTIFICATIONS = new BooleanSetting("morphe_ungroup_notifications", FALSE);
     public static final BooleanSetting CHANNEL_SEARCH = new BooleanSetting("morphe_channel_search", TRUE);
     public static final BooleanSetting PLAYLIST_SEARCH = new BooleanSetting("morphe_playlist_search", TRUE);
+    public static final BooleanSetting SAVE_TO_PLAYLIST_SEARCH = new BooleanSetting("morphe_save_to_playlist_search", TRUE);
+    public static final BooleanSetting HIDE_MUSIC_PLAYLISTS = new BooleanSetting("morphe_hide_music_playlists", FALSE);
+    public static final StringSetting MUSIC_PLAYLIST_WORDS = new StringSetting("morphe_music_playlist_words", "", parent(HIDE_MUSIC_PLAYLISTS));
+    /**
+     * Ids of the playlists marked as music playlists, separated by new lines.
+     */
+    public static final StringSetting MUSIC_PLAYLIST_IDS = new StringSetting("morphe_music_playlist_ids", "", false);
     public static final BooleanSetting PLAYLIST_CLEANUP = new BooleanSetting("morphe_playlist_cleanup", FALSE);
     public static final BooleanSetting COPY_VIDEO_TITLE = new BooleanSetting("morphe_copy_video_title", TRUE, true);
     public static final BooleanSetting COPY_COMMENTS = new BooleanSetting("morphe_copy_comments", TRUE, true);
@@ -664,7 +678,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting CAPTION_FAVORITE_LANGUAGE_2 = new StringSetting("morphe_caption_favorite_language_2", "off", false);
     public static final StringSetting CAPTION_FAVORITE_LANGUAGE_3 = new StringSetting("morphe_caption_favorite_language_3", "off", false);
     public static final BooleanSetting CAPTION_SHOW_RECENT_LANGUAGES = new BooleanSetting("morphe_caption_show_recent_languages", FALSE);
-    public static final StringSetting CAPTION_RECENT_LANGUAGES = new StringSetting("morphe_caption_recent_languages", "", false, ImportExport.EXCLUDE);
+    public static final StringSetting CAPTION_RECENT_LANGUAGES = new StringSetting("morphe_caption_recent_languages", "", false, ImportExport.EXCLUDE) {
+        @Override
+        protected String readFromJSON(JSONObject json, String key) {
+            return get(); // Device-local state.
+        }
+    };
     public static final BooleanSetting AUTO_TRANSLATE_ADDITIONAL_LANGUAGES = new BooleanSetting("morphe_auto_translate_additional_languages", FALSE);
     public static final BooleanSetting SET_CAPTION_COOKIES = new BooleanSetting("morphe_set_caption_cookies", FALSE, true);
     public static final StringSetting CAPTION_COOKIES = new StringSetting("morphe_caption_cookies", "", true, ImportExport.INCLUDE_SENSITIVE, null, parent(SET_CAPTION_COOKIES));
@@ -722,7 +741,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting BILINGUAL_PRIMARY_BELOW =
             new BooleanSetting("morphe_bilingual_primary_below", FALSE);
     private static final BooleanSetting CAPTION_APPEARANCE_PROFILES_MIGRATED =
-            new BooleanSetting("morphe_caption_appearance_profiles_migrated", FALSE, false, ImportExport.EXCLUDE);
+            new BooleanSetting("morphe_caption_appearance_profiles_migrated", FALSE, false, ImportExport.EXCLUDE) {
+        @Override
+        protected Boolean readFromJSON(JSONObject json, String key) {
+            return get(); // Device-local state.
+        }
+    };
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
@@ -895,6 +919,11 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_FULLSCREEN_BUTTON = new BooleanSetting("morphe_hide_fullscreen_button", FALSE, true);
     public static final BooleanSetting HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND = new BooleanSetting("morphe_hide_player_control_buttons_background", FALSE, true);
     public static final IntegerSetting PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY = new IntegerSetting("morphe_player_control_buttons_background_opacity", 30, true, parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND));
+    public static final BooleanSetting GLASS_PLAYER_CONTROL_BUTTONS = new BooleanSetting("morphe_glass_player_control_buttons", FALSE, true, parentsAll(parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    /** {@code none}, a color such as #3EA6FF, {@code custom} or {@code ambient}. */
+    public static final StringSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT = new StringSetting("morphe_glass_player_control_buttons_tint", "none", parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability()));
+    public static final StringSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT_CUSTOM_COLOR = new StringSetting("morphe_glass_player_control_buttons_tint_custom_color", "#3EA6FF", parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability(), () -> "custom".equals(Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get())));
+    public static final IntegerSetting GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY = new IntegerSetting("morphe_glass_player_control_buttons_tint_intensity", 30, parentsAll(parent(GLASS_PLAYER_CONTROL_BUTTONS), parentNot(HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND), new GlassMenusAvailability(), () -> !"none".equals(Settings.GLASS_PLAYER_CONTROL_BUTTONS_TINT.get())));
     public static final BooleanSetting HIDE_PLAYER_PREVIOUS_NEXT_BUTTONS = new BooleanSetting("morphe_hide_player_previous_next_buttons", FALSE, true);
     public static final BooleanSetting HIDE_SETTINGS_BUTTON = new BooleanSetting("morphe_hide_settings_button", FALSE, true);
     public static final BooleanSetting LOOP_VIDEO_BUTTON = new BooleanSetting("morphe_loop_video_button", FALSE, true);
@@ -1360,16 +1389,28 @@ public class Settings extends SharedYouTubeSettings {
             DEPRECATED_SAFE_CAPTION_WIDTH.resetToDefault();
             DEPRECATED_CAPTION_WIDTH.resetToDefault();
         }
+        CaptionSettingsMigration.migrateStoredList(true, CAPTION_LANGUAGE_ORDER, PREFERRED_CAPTION_LANGUAGE,
+                CAPTION_FALLBACK_LANGUAGE_1, CAPTION_FALLBACK_LANGUAGE_2);
+        CaptionSettingsMigration.migrateStoredList(false, CAPTION_FAVORITES, CAPTION_FAVORITE_LANGUAGE_1,
+                CAPTION_FAVORITE_LANGUAGE_2, CAPTION_FAVORITE_LANGUAGE_3);
+        // Older versions could leave history behind while disabled. An import can enable it directly.
+        CaptionLanguageChoices.clearDisabledHistory();
+        preserveLegacyManualWidth(CAPTION_WIDTH, CAPTION_WIDTH_MODE);
+        preserveLegacyManualWidth(BILINGUAL_CAPTION_WIDTH, BILINGUAL_CAPTION_WIDTH_MODE);
         migrateAutoCaptionsDefault();
         if (!CAPTION_APPEARANCE_PROFILES_MIGRATED.get()) {
-            if (BILINGUAL_CAPTION_SCALE.isSetToDefault()) BILINGUAL_CAPTION_SCALE.save(CAPTION_SCALE.get());
+            if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_SCALE.key)) {
+                BILINGUAL_CAPTION_SCALE.save(CAPTION_SCALE.get());
+            }
             if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_WIDTH.key)
                     && BILINGUAL_CAPTION_WIDTH.isSetToDefault() && BILINGUAL_CAPTION_WIDTH_MODE.get() == -1
                     && !automaticCaptionWidth(false, CAPTION_WIDTH_MODE.get())) {
                 BILINGUAL_CAPTION_WIDTH_MODE.save(0);
                 BILINGUAL_CAPTION_WIDTH.save(CAPTION_WIDTH.get());
             }
-            if (BILINGUAL_CAPTION_POSITION.isSetToDefault()) BILINGUAL_CAPTION_POSITION.save(CAPTION_POSITION.get());
+            if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_POSITION.key)) {
+                BILINGUAL_CAPTION_POSITION.save(CAPTION_POSITION.get());
+            }
             CAPTION_APPEARANCE_PROFILES_MIGRATED.save(TRUE);
         }
         migrateOldSettingToNew(DEPRECATED_BYPASS_URL_REDIRECTS, BYPASS_LINK_REDIRECTS);
@@ -1635,6 +1676,15 @@ public class Settings extends SharedYouTubeSettings {
 
         Setting.addImportExportCallback(SponsorBlockSettings.SB_IMPORT_EXPORT_CALLBACK);
         Setting.addImportExportCallback(PlaybackInFeedsPatch.IMPORT_EXPORT_CALLBACK);
+        Setting.addImportExportCallback(new Setting.ImportExportCallback() {
+            @Override
+            public void settingsImported(@Nullable Activity context) {
+                CaptionLanguageChoices.clearDisabledHistory();
+            }
+
+            @Override
+            public void settingsExported(@Nullable Activity context) {}
+        });
 
         // Must run before any code reads a SegmentCategory setting.
         YouTubeSponsorBlockConfig.install();
@@ -1734,6 +1784,11 @@ public class Settings extends SharedYouTubeSettings {
         HIDE_LIVE_CHAT_EMOJI_BUTTON.save(HIDE_COMMENTS_EMOJI_BUTTON.get());
         HIDE_LIVE_CHAT_THANKS_BUTTON.save(HIDE_COMMENTS_THANKS_BUTTON.get());
         LIVE_CHAT_BUTTONS_MIGRATED.save(true);
+    }
+
+    private static void preserveLegacyManualWidth(IntegerSetting width, IntegerSetting mode) {
+        // Old versions represented manual 100% by key presence. Normal backups omit default values.
+        if (mode.get() == -1 && Setting.preferences.preferences.contains(width.key)) mode.save(0);
     }
 
     private static final long AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED = 1795737600000L;
@@ -1890,6 +1945,8 @@ public class Settings extends SharedYouTubeSettings {
         SeekBarPreference.register(new SeekBarConfig(SWIPE_OVERLAY_TEXT_SIZE,
                 1, 30, 1, "sp"));
         SeekBarPreference.register(new SeekBarConfig(MINIPLAYER_OPACITY,
+                0, 100, 1, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_PLAYER_CONTROL_BUTTONS_TINT_INTENSITY,
                 0, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(NAVIGATION_BAR_GLASS_OPACITY,
                 0, 100, 1, "%"));
