@@ -34,13 +34,22 @@ import com.android.tools.smali.dexlib2.iface.ClassDef
 
 internal const val PIVOT_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;"
 
-internal object WatchLaterIconEnumFingerprint : Fingerprint(
+/**
+ * Matches the static field of the icon enum value with the given name.
+ */
+internal open class IconEnumFingerprint(iconName: String) : Fingerprint(
     classFingerprint = ImageEnumConstructorFingerprint,
     filters = listOf(
-        string("WATCH_LATER"),
+        string(iconName),
         opcode(Opcode.SPUT_OBJECT, location = MatchAfterWithin(5))
     )
 )
+
+internal object WatchLaterIconEnumFingerprint : IconEnumFingerprint("WATCH_LATER")
+
+internal object DownloadsIconEnumFingerprint : IconEnumFingerprint("OFFLINE_DOWNLOAD")
+
+internal object HistoryIconEnumFingerprint : IconEnumFingerprint("WATCH_HISTORY")
 
 internal object PivotBarItemBuilderFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
@@ -167,6 +176,7 @@ internal object SetBottomUiHeightFingerprint : Fingerprint(
  * Moves the navigation bar out of the screen while the miniplayer is dragged to be dismissed.
  * Other listeners of the same drag cancel autoplay, so only the navigation bar listener is hooked.
  * Before 21.23 the method of the navigation bar for this drag is empty.
+ * 21.51+ has two of these methods, and a feature flag decides which one moves the navigation bar.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
     classFingerprint = Fingerprint(
@@ -816,22 +826,6 @@ internal object SettingIntentFingerprint : Fingerprint(
             listOf()
         )
     }
-)
-
-internal object GetGeneratedRegistryFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "getGeneratedRegistry",
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-    returnType = "Lcom/google/protobuf/ExtensionRegistryLite;",
-    parameters = listOf()
-)
-
-internal object ParseWithRegistryFingerprint : Fingerprint(
-    definingClass = EXTENSION_CLASS,
-    name = "parseWithRegistry",
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-    returnType = "Lcom/google/protobuf/MessageLite;",
-    parameters = listOf("Lcom/google/protobuf/MessageLite;", "[B", "Lcom/google/protobuf/ExtensionRegistryLite;")
 )
 
 /**
