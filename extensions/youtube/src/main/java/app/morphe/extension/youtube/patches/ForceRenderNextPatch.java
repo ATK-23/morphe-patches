@@ -41,7 +41,8 @@ public final class ForceRenderNextPatch {
     private static final ByteArrayFilterGroup LITHO_ELEMENTS = new ByteArrayFilterGroup(
             null,
             "comment_thread.eml",
-            "view_replies_button_cell.eml"
+            "view_replies_button_cell.eml",
+            "suggested_chip_list.eml"
     );
 
     private static final ByteArrayFilterGroup DRAG_HANDLE = new ByteArrayFilterGroup(
@@ -75,6 +76,8 @@ public final class ForceRenderNextPatch {
      * of the handle to the row, and the videos can't be reordered.
      * The comments and the buttons that show their replies are also drawn with Litho: with RenderNext,
      * the replies can't be shown or hidden.
+     * The suggested questions of the "Ask about this video" panel are also drawn with Litho: with
+     * RenderNext, tapping a suggestion only removes it, and the question is never sent.
      */
     public static boolean forceRenderNextElement(boolean renderNext) {
         if (renderNext || !FORCE_RENDERNEXT || RenderNextFilterPatch.isRenderNextCheckFiltered()) {
@@ -148,20 +151,9 @@ public final class ForceRenderNextPatch {
      * Injection point.
      * Called with the flags that let the app draw an element outside of a list with RenderNext,
      * such as the overlay of the Shorts player. The element is then checked as an element of a list.
-     * <p>
-     * Turned off if RenderNext is not forced, also if the account has the flags: the overlay is a single element,
-     * so the Litho filters can't hide its buttons and labels if RenderNext draws it.
      */
     public static boolean forceRenderNextUi(boolean enabled) {
-        return FORCE_RENDERNEXT;
-    }
-
-    /**
-     * Injection point.
-     * Called with the flag of the Shorts player that needs its overlay to be drawn with RenderNext.
-     */
-    public static boolean useRenderNextShortsPlayer(boolean enabled) {
-        return enabled && FORCE_RENDERNEXT;
+        return enabled || FORCE_RENDERNEXT;
     }
 
     /**
