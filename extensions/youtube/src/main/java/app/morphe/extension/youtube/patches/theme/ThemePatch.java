@@ -37,7 +37,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
-import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.Spinner;
@@ -64,7 +63,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
-import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
 import app.morphe.extension.shared.patches.SplashAnimationPatch.SplashScreenAnimationStyle;
 import app.morphe.extension.shared.settings.Setting;
@@ -308,25 +307,15 @@ public class ThemePatch extends BaseThemePatch {
             darkIcons = appDarkIcons;
         }
 
-        final boolean currentDarkIcons;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            WindowInsetsController controller = view.getWindowInsetsController();
-            if (controller == null) return appDarkIcons;
-
-            final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
-            if (currentDarkIcons != darkIcons) {
-                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
-            }
-        } else {
-            View decorView = view.getRootView();
-            final int flags = decorView.getSystemUiVisibility();
-            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
-            if (currentDarkIcons != darkIcons) {
-                decorView.setSystemUiVisibility(darkIcons
-                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
-            }
+        // The same flags as the app writes. WindowInsetsController must not be used, as Android ignores
+        // these flags for a window after its first call, and the app can no longer change the icons.
+        View decorView = view.getRootView();
+        final int flags = decorView.getSystemUiVisibility();
+        final boolean currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+        if (currentDarkIcons != darkIcons) {
+            decorView.setSystemUiVisibility(darkIcons
+                    ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                    : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
         if (!shortsOpen) {
@@ -592,7 +581,7 @@ public class ThemePatch extends BaseThemePatch {
         }
 
         try {
-            if (drawable.getCallback() instanceof ElementHostsPatch.ImagePaintUnitInterface unit) {
+            if (drawable.getCallback() instanceof RenderNextElementsPatch.ImagePaintUnitInterface unit) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !ThemeColorPatch.isAppDefaultColor()) {
                     setRenderNextBackgroundFade(unit);
                 }
@@ -662,7 +651,7 @@ public class ThemePatch extends BaseThemePatch {
         if (renderNextBackgroundFades.containsKey(unit)) {
             return;
         }
-        View view = ElementHostsPatch.findDrawingView(unit);
+        View view = RenderNextElementsPatch.findDrawingView(unit);
         if (view == null || !isDrawnOverUnit(view, unit)) {
             return;
         }
@@ -680,7 +669,7 @@ public class ThemePatch extends BaseThemePatch {
             observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
                 @Override
                 public boolean onPreDraw() {
-                    if (view.isAttachedToWindow() && ElementHostsPatch.isDrawnBy(view, unit)
+                    if (view.isAttachedToWindow() && RenderNextElementsPatch.isDrawnBy(view, unit)
                             && view.getLayerType() != View.LAYER_TYPE_NONE) {
                         return true;
                     }
@@ -701,13 +690,13 @@ public class ThemePatch extends BaseThemePatch {
      *         a description is drawn over, see {@link #isDrawnOverSibling}.
      */
     private static boolean isDrawnOverUnit(View view, Object unit) {
-        Rect bounds = ElementHostsPatch.getBounds(view, unit);
-        for (Object drawnUnit : ElementHostsPatch.getDrawnUnits(view)) {
+        Rect bounds = RenderNextElementsPatch.getBounds(view, unit);
+        for (Object drawnUnit : RenderNextElementsPatch.getDrawnUnits(view)) {
             if (drawnUnit == unit) {
                 return false;
             }
-            if (!ElementHostsPatch.isEmptyBackground(drawnUnit)
-                    && Rect.intersects(bounds, ElementHostsPatch.getBounds(view, drawnUnit))) {
+            if (!RenderNextElementsPatch.isEmptyBackground(drawnUnit)
+                    && Rect.intersects(bounds, RenderNextElementsPatch.getBounds(view, drawnUnit))) {
                 return true;
             }
         }
@@ -737,8 +726,8 @@ public class ThemePatch extends BaseThemePatch {
             drawingRenderNextFade = true;
             try {
                 final int saveCount = canvas.saveLayer(
-                        new RectF(ElementHostsPatch.getBounds(view, unit)), BACKGROUND_FADE_ERASER_PAINT);
-                ElementHostsPatch.drawUnit(unit, canvas);
+                        new RectF(RenderNextElementsPatch.getBounds(view, unit)), BACKGROUND_FADE_ERASER_PAINT);
+                RenderNextElementsPatch.drawUnit(unit, canvas);
                 canvas.restoreToCount(saveCount);
             } finally {
                 drawingRenderNextFade = false;

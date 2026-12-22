@@ -40,6 +40,8 @@ import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.observer.layoutReloadObserverPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.RenderNextUIFeatureFlagFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.ShortsExperimentalPlayerFeatureFlagFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
@@ -378,25 +380,15 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
+        // region Disable RenderNext Shorts flags.
 
-        // region Disable experimental Shorts flags.
-
-        // Flags might be present in earlier targets, but they are not found in 19.47.53.
-        // If these flags are forced on, the experimental layout is still not used, and
-        // it appears the features requires additional server side data to fully use.
-
-        // Experimental Shorts player uses Android native buttons and not Litho,
-        // and the layout is provided by the server.
-        //
-        // Since the buttons are native components and not Litho, it should be possible to
-        // fix the RYD Shorts loading delay by asynchronously loading RYD and updating
-        // the button text after RYD has loaded.
-        ShortsExperimentalPlayerFeatureFlagFingerprint.method.returnLate(false)
-
-        // Experimental UI renderer must also be disabled since it requires the
-        // experimental Shorts player. If this is enabled but Shorts player
-        // is disabled then the app crashes when the Shorts player is opened.
-        RenderNextUIFeatureFlagFingerprint.method.returnLate(false)
+        // The Litho filters do not see the buttons of a Shorts overlay drawn with RenderNext.
+        // From 21.51 the flags follow the setting of the Force RenderNext patch.
+        // If only the RenderNext UI is turned on, the app crashes when the Shorts player is opened.
+        if (!is_21_51_or_greater) {
+            ShortsExperimentalPlayerFeatureFlagFingerprint.method.returnLate(false)
+            RenderNextUIFeatureFlagFingerprint.method.returnLate(false)
+        }
 
         // endregion
 

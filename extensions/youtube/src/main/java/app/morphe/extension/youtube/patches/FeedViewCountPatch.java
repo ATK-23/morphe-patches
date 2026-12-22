@@ -46,6 +46,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
+import app.morphe.extension.shared.patches.RenderNextElementsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
@@ -124,8 +125,6 @@ public final class FeedViewCountPatch {
     /** Thumbnails of the rows of a list, which have the duration badge closer to their edges. */
     private static final int SMALL_THUMBNAIL_WIDTH_DP = 240;
     private static final int SMALL_THUMBNAIL_MARGIN_DP = 6;
-    /** Cards of a grid of up to three columns, such as the feed in landscape. */
-    private static final float MIN_GRID_CARD_WIDTH_OF_SCREEN = 0.3f;
     /** Space between the edges of the badge and its content. */
     public static final int PADDING_DP = 5;
     private static final int GAP_DP = 3;
@@ -999,7 +998,7 @@ public final class FeedViewCountPatch {
             return text;
         }
         try {
-            if (ElementHostsPatch.isRenderNextContext(contextInterface) && getViewCountSpan(text) == null) {
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface) && getViewCountSpan(text) == null) {
                 // RenderNext does not create the text below the title with the hook of the feed subtitle,
                 // so the span is added here. The path is the identifier of the element.
                 ViewCountMatch match = findViewCount(text.toString(), Locale.getDefault());
@@ -1112,7 +1111,7 @@ public final class FeedViewCountPatch {
             addThumbnailImage(root, info, rect);
         }
         // RenderNext draws the images on the views of the element.
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(view)) {
             if (info.thumbnailShowsDuration) {
                 break;
             }
@@ -1429,7 +1428,7 @@ public final class FeedViewCountPatch {
             icons.add(icon);
         }
         // RenderNext draws the icons on the view of the thumbnail.
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(thumbnail)) {
+        for (RenderNextElementsPatch.DrawnImage image : RenderNextElementsPatch.getDrawnImages(thumbnail)) {
             icons.add(image.bounds());
         }
         for (Rect icon : icons) {
@@ -1469,7 +1468,7 @@ public final class FeedViewCountPatch {
         // so it is shown on any card shaped like a video with a duration.
         // Cards of a grid, such as in landscape, are narrower than the screen and their video is not known.
         final boolean checkCard = shortsFrame == null && (videoId != null
-                || (FeedVideoCardsPatch.isVideoShaped(host, MIN_GRID_CARD_WIDTH_OF_SCREEN)
+                || (FeedVideoCardsPatch.isVideoShaped(host)
                 && !FeedVideoCardsPatch.isPlaylistCard(host)
                 && !FeedVideoCardsPatch.hasHorizontalList(host)));
         if (shortsFrame != null && videoId != null) {
@@ -1618,13 +1617,17 @@ public final class FeedViewCountPatch {
      * Called on the main thread after the thumbnail of a row of a list is laid out, whose thumbnail is beside
      * the title, such as a video of a playlist. The view count is the view count of the element of the video.
      *
-     * @param thumbnail The host of the thumbnail.
+     * @param thumbnail The host of the thumbnail, or the row if RenderNext draws the thumbnail on it.
      * @param videoId   The video of the row, or null if the row is not a video or its video is not known.
+     * @param frame     Where the thumbnail and its duration are, or null to find them on the host.
      */
-    public static void onRowThumbnailLaidOut(ViewGroup thumbnail, @Nullable String videoId) {
+    public static void onRowThumbnailLaidOut(ViewGroup thumbnail, @Nullable String videoId,
+                                             @Nullable ThumbnailFrame frame) {
         if (!ENABLED) {
             return;
         }
+        // The host showed a full width card before.
+        pendingViewCounts.remove(thumbnail);
         String viewCount = null;
         if (videoId != null && !FeedVideoCardsPatch.isLiveVideo(videoId)) {
             FeedVideoCardsPatch.awaitElementAnalyses();
@@ -1633,7 +1636,8 @@ public final class FeedViewCountPatch {
                 viewCount = element == null ? null : element.viewCount;
             }
         }
-        bindRowBadge(thumbnail, videoId, viewCount, viewCount == null ? null : findThumbnailFrame(thumbnail));
+        bindRowBadge(thumbnail, videoId, viewCount,
+                frame != null || viewCount == null ? frame : findThumbnailFrame(thumbnail));
     }
 
     /**
