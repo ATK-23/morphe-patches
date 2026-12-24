@@ -584,6 +584,7 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_listenbrainz_api_url_summary">Navnîşa API ya ListenBrainz. Vê biguherîne da ku serverekî bi xwe hatî mîzekirin û bi ListenBrainz re lihevhatî, wekî Maloja an Koito, bikar bînî. Nimûne: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Stranên hezkirî hez bike</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Bi otomatîkî stranên Last.fm de hez kirin dema ku hûn wan li YouTube Music de hez dikin (û hezkirina we winda bikin dema ku ne hezkirî an na hes xwe li wan dikin)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Trackên jê hatî hezkirin êdî nikarin ji vê aplikasyonê re bêne hezkirin. Scrobbling hîn jî dixebite</string>
   <string name="morphe_music_lastfm_token_title">Hesaba Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Têkeve wek %s. Têke da ku hesabê birêve bike</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Navê bikarînerê Last.fm-ê têkevin da ku têkevin</string>
@@ -789,7 +790,7 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offsetên gegere hatin paqijkirin</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s yek) ji hemû daneyên lyrics yên cachekirî yên li ser vê ampirê jê bibe?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Gotinên stranê bi otomatîkî di dema danêvekirinê de bîne</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gotincên stranên daxîrkirî û lîsteyên stranan bi taybetî save bike, gava daxîrkirin tê jêkirin wan jî jêbire, û wan li pelên audio yên eksportkirî zêde bike</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gotinekên stranan ji bo stran û lîsteyên stranên daxîkirî, tevî daxîkirinên heyî, bi awayekî cuda save bike, gava daxîkirineke stranê hatê jêbirin wan jî jibire, û wan li faylên audioyên eksportkirî zêde bike</string>
   <string name="morphe_music_lyrics_download_notif_title">Gotinên stranên offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Lêgerîna stranan ji bo gotinên stranên offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Gotinên stranên offline tên tomar kirin (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Ji bo tomarkirina beşek SponsorBlock du caran li jêr bitikîne"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Hevrêkirinê dike</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Hevrêkiyê biharîne</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Daxwaza transkripsiyona QuickLRC bike</string>
+  <string name="morphe_music_lyrics_none_available">Tu gotinekên stranan tune ne</string>
+  <string name="morphe_music_lyrics_instrumental">Înstrumantal</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Nîşan bide Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Ji bo trackên instrumental, li rûpela gotinan li şûna gotinan \"Instrumental\" nîşan dide</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkrîbkirin</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkrîbkirin hat betalkirin</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Tenê trackên ku ji YouTube hatine lêdan dikarin werin transkrîbkirin</string>
@@ -1294,7 +1299,8 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
 
 Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hûn ji mîhengan derkevin."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Veşande</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Dema \'Spoof video streams\' veye, daberê PoToken ê derve (PotHelper) nayê bikaranîn</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' dê were guhertin\' \'</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patcha \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

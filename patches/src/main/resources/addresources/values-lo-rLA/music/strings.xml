@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ທີ່ຢູ່ API ຂອງ ListenBrainz. ປ່ຽນສິ່ງນີ້ເພື່ອໃຊ້ເຊີເວີທີ່ຮອງຮັບ ListenBrainz ທີ່ໂຮສດ້ວຍຕົນເອງ, ເຊັ່ນ Maloja ຫຼື Koito. ຕົວຢ່າງ: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Love ເພງທີ່ມັກ</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Love ເພງໃນ Last.fm ໂດຍອັດຕະໂນມັດ ເມື່ອທ່ານກົດມັກໃນ YouTube Music (ແລະ ຍົກເລີກ love ເມື່ອບໍ່ມັກ ຫຼື ກົດ dislike)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: ບໍ່ສາມາດກົດມັກເພງທີ່ມັກໄດ້ອີກຕໍ່ໄປຈາກແອັບນີ້. ການ Scrobbling ຍັງຄົງໃຊ້ງານໄດ້</string>
   <string name="morphe_music_lastfm_token_title">ບັນຊີ Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">ເຂົ້າສູ່ລະບົບໃນນາມ %s. ແຕະເພື່ອຈັດການບັນຊີ</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">ປ້ອນຂໍ້ມູນການເຂົ້າສູ່ລະບົບ Last.fm ຂອງທ່ານເພື່ອເຂົ້າສູ່ລະບົບ</string>
@@ -774,7 +775,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ລ້າງ offset ຊົ່ວຄາວແລ້ວ</string>
   <string name="morphe_music_lyrics_cache_confirm_all">ລຶບ %1$s MB (%2$s ລາຍການ) ຂອງຂໍ້ມູນເນື້ອເພງທີ່ຖືກເກັບໄວ້ທັງໝົດໃນອຸປະກອນນີ້?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">ດຶງເນື້ອເພງອັດຕະໂນມັດເມື່ອດາວໂຫຼດ</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ບັນທຶກເນື້ອເພງແຍກຕ່າງຫາກສຳລັບເພງ ແລະ ພລິສເຕລິສທີ່ດາວໂຫຼດ, ລຶບເນື້ອເພງອອກເມື່ອລຶບການດາວໂຫຼດ, ແລະ ເພີ່ມເນື້ອເພງເຂົ້າໃນໄຟລ໌ສຽງທີ່ສົ່ງອອກ</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ບັນທຶກເນື້ອເພງແຍກຕ່າງຫາກສຳລັບເພງ ແລະ ພລິສລິດທີ່ດາວໂຫຼດໄວ້, ລວມທັງການດາວໂຫຼດທີ່ມີຢູ່, ລຶບພວກມັນອອກເມື່ອການດາວໂຫຼດຖືກລຶບ, ແລະ ເພີ່ມພວກມັນເຂົ້າໃນໄຟລ໌ສຽງທີ່ຖືກສົ່ງອອກ</string>
   <string name="morphe_music_lyrics_download_notif_title">ເນື້ອເພງແບບອອຟລາຍ</string>
   <string name="morphe_music_lyrics_download_notif_finding">ກຳລັງຊອກຫາເພງສຳລັບເນື້ອເພງແບບອອຟລາຍ...</string>
   <string name="morphe_music_lyrics_download_notif_progress">ກຳລັງບັນທຶກເນື້ອເພງແບບອອຟລາຍ (%1$s/%2$s)...</string>
@@ -1182,6 +1183,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">ກຳລັງຈັດວາງ</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">ນຳໃຊ້ການຈັດວາງ</string>
   <string name="morphe_music_lyrics_transcribe_prompt">ຮ້ອງຂໍການຖອດຄວາມຂອງ QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">ບໍ່ມີເນື້ອເພງ</string>
+  <string name="morphe_music_lyrics_instrumental">ດົນຕີບັນເລງ</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">ສະແດງເຄື່ອງດົນຕີ</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">ສະແດງ \"Instrumental\" ໃນໜ້າເນື້ອເພງ ສຳລັບແທຣັກເຄື່ອງດົນຕີ ແທນທີ່ຈະເປັນເນື້ອເພງ</string>
   <string name="morphe_music_lyrics_transcribe_working">ກຳລັງຖອດຄວາມ</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">ຍົກເລີກການຖອດຄວາມແລ້ວ</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">ມີພຽງແຕ່ເພງທີ່ຫຼິ້ນຈາກ YouTube ເທົ່ານັ້ນທີ່ສາມາດຖອດຂໍ້ຄວາມໄດ້</string>
@@ -1279,7 +1284,8 @@ Second \"item\" text"</string>
 
 ການເປີດ crossfade ຈະປ່ຽນການຕັ້ງຄ່າເຫຼົ່ານີ້ໃຫ້ທ່ານ. ແອັບຈະເລີ່ມຕົ້ນໃໝ່ເມື່ອທ່ານອອກຈາກການຕັ້ງຄ່າ."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">ເປີດໃຊ້</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">ຜູ້ໃຫ້ບໍລິການ PoToken ພາຍນອກ (PotHelper) ຈະບໍ່ຖືກນຳໃຊ້ໃນຂະນະທີ່ \'Spoof video streams\' ເປີດຢູ່</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' ຈະຖືກປິດໃຊ້ງານ</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ຕັ້ງຄ່າ crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade ຕ້ອງການແພັດ \'Spoof video streams\'. ກະລຸນາແພັດແອັບອີກຄັ້ງໂດຍລວມເອົາມັນເຂົ້າໄປນຳ</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

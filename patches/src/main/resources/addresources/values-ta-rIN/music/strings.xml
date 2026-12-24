@@ -342,6 +342,7 @@ Second \"item\" text"</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_listenbrainz_api_url_title">சர்வர் URL</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API முகவரி. Maloja அல்லது Koito போன்ற ListenBrainz-க்கு இணக்கமான சுய-ஹோஸ்டட் சர்வரைப் பயன்படுத்த இதை மாற்றவும். உதாரணம்: https://example.com/apis/listenbrainz</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: பிடித்த பாடல்களை இனி இந்த ஆப் மூலம் \'Love\' செய்ய முடியாது. Scrobbling தொடர்ந்து செயல்படும்</string>
   <!-- 'scrobble' must be kept untranslated -->
   <string name="morphe_music_scrobbling_timing_title">எப்போது scrobble செய்ய வேண்டும்</string>
   <!-- 'scrobbling' must be kept untranslated -->
@@ -508,7 +509,7 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_cache_offsets_cleared">தற்காலிக ஆஃப்செட்கள் அழிக்கப்பட்டன</string>
   <string name="morphe_music_lyrics_cache_confirm_all">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள அனைத்து தற்காலிக சேமிப்பு பாடல் வரிகள் தரவுகளான %1$s MB (%2$s உருப்படிகளை) நீக்க வேண்டுமா?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">பதிவிறக்கத்தின் போது பாடல் வரிகளை தானாகவே பெறுதல்</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">பதிவிறக்கம் செய்யப்பட்ட பாடல்கள் மற்றும் பிளேலிஸ்டுகளுக்கு பாடல் வரிகளைத் தனியாகச் சேமிக்கவும், பதிவிறக்கம் நீக்கப்படும்போது அவற்றை நீக்கவும் மற்றும் ஏற்றுமதி செய்யப்பட்ட ஆடியோ கோப்புகளில் அவற்றைச் சேர்க்கவும்</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">பதிவிறக்கம் செய்யப்பட்ட பாடல்கள் மற்றும் பிளேலிஸ்ட்களுக்கு, ஏற்கனவே உள்ள பதிவிறக்கங்கள் உட்பட, பாடல் வரிகளைத் தனியாகச் சேமிக்கவும், பதிவிறக்கம் நீக்கப்படும்போது அவற்றை நீக்கவும் மற்றும் ஏற்றுமதி செய்யப்பட்ட ஆடியோ கோப்புகளுடன் அவற்றைச் சேர்க்கவும்</string>
   <string name="morphe_music_lyrics_download_notif_title">ஆஃப்லைன் வரிகள்</string>
   <string name="morphe_music_lyrics_download_notif_finding">ஆஃப்லைன் வரிகளுக்கான பாடல்களைத் தேடுகிறது...</string>
   <string name="morphe_music_lyrics_download_notif_progress">ஆஃப்லைன் வரிகளைச் சேமிக்கிறது (%1$s/%2$s)...</string>
@@ -789,6 +790,10 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_ruby_language_title">ரூபி இலக்கு</string>
   <string name="morphe_music_lyrics_current">தற்போதைய</string>
   <string name="morphe_music_lyrics_transcribe_key_summary">QuickLRC தற்போதைய பாடலுக்கான வரிகளைப் பிரதி எடுக்கிறது அல்லது நேரத்துடன் சீரமைக்கிறது</string>
+  <string name="morphe_music_lyrics_none_available">பாடல் வரிகள் கிடைக்கவில்லை</string>
+  <string name="morphe_music_lyrics_instrumental">இசைக்கருவி இசை</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">இன்ஸ்ட்ரூமெண்டல் காட்டு</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">இன்ஸ்ட்ரூமெண்டல் டிராக்குகளுக்கு வரிகளுக்குப் பதிலாக பாடல் வரிகள் பக்கத்தில் \"இன்ஸ்ட்ரூமெண்டல்\" என்று காண்பிக்கும்</string>
   <string name="morphe_music_lyrics_about_summary">"பாடல்கள் தலைப்பு மற்றும் கலைஞரின் அடிப்படையில் பொருத்தப்படுகின்றன, அசாதாரண மெட்டாடேட்டா எதுவும் கிடைக்காமல் போகலாம் அல்லது தவறான பதிப்பைக் கண்டறியலாம். பதிப்புகளை மாற்ற refresh-ஐப் பயன்படுத்தவும். * குறியிடப்பட்ட வழங்குநர்களுக்கு டோக்கன் தேவை. செயல்படுத்தப்பட்ட அனைத்து வழங்குநர்களும் எப்போதும் உங்கள் வரிசையிலேயே கோரப்படுவதில்லை, ஆனால் அவர்களின் வேகத்தின் அடிப்படையில் பதிலளிக்கிறார்கள்.
 
 பாடல்கள் Morphe-உடன் இணைக்கப்படாத, ஸ்பான்சர் செய்யப்படாத அல்லது அங்கீகரிக்கப்படாத மூன்றாம் தரப்பு சேவைகளிலிருந்து வருகின்றன. ஒவ்வொன்றும் அப்படியே பயன்படுத்தப்படுகிறது: பாடல்கள், அவற்றின் கிடைக்கும் தன்மை மற்றும் அவற்றின் உரிமங்கள் அந்த சேவைகளிடமும் அவற்றின் உரிம வழங்குநர்களிடமும் இருக்கும், மேலும் அவற்றைப் பயன்படுத்துவது அவர்களின் சேவை விதிமுறைகளுக்கு உட்பட்டிருக்கலாம். செயல்படுத்தப்பட்ட சேவைக்கு நீங்கள் கேட்ட தேடல் மட்டுமே சென்றடையும் - தலைப்பு, கலைஞர் மற்றும் அந்த சேவைக்கு தேவைப்படும் இடத்தில் வீடியோ ஐடி. விருப்பத்தேர்வு AI எண்ட்பாயிண்ட் மற்றும் QuickLRC டிரான்ஸ்கிரிப்ஷன் நீங்கள் அவற்றைக் கட்டமைத்த பின்னரே இயங்கும், மேலும் பாடல் உரை அல்லது டிரேக்கின் வீடியோ URL-ஐப் பெறும்."</string>
@@ -864,7 +869,8 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
 
 Crossfade-ஐ ஆன் செய்வது இந்த அமைப்புகளை உங்களுக்காக மாற்றும். நீங்கள் அமைப்புகளை விட்டு வெளியேறும்போது ஆப் மீண்டும் தொடங்கும்."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">இயக்கு</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' செயல்பாட்டில் இருக்கும்போது வெளிப்புற PoToken வழங்குநர் (PotHelper) பயன்படுத்தப்படாது</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' முடக்கப்படும்</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ஐ அமைக்கவும்</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-க்கு \'Spoof video streams\' பேட்ச் தேவை. அதை உள்ளடக்கி செயலியை மீண்டும் பேட்ச் செய்யவும்</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

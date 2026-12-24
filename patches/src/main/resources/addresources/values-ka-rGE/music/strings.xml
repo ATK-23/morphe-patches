@@ -584,6 +584,7 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-ის მისამართი. შეცვალეთ ეს ListenBrainz-თან თავსებადი სერვერის გამოსაყენებლად, როგორიცაა Maloja ან Koito. მაგალითად: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">მოიწონეთ მოწონებული ტრეკები</string>
   <string name="morphe_music_lastfm_love_on_like_summary">ავტომატურად მოიწონეთ ტრეკები Last.fm-ზე, როდესაც მათ მოიწონებთ YouTube Music-ზე (და მოხსენით მოწონება, როდესაც მოწონებას მოხსნით ან არ მოგწონთ)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: მოწონებულ ტრეკების მონიშვნა ამ აპლიკაციიდან აღარ არის შესაძლებელი. სკრობლინგი კვლავ მუშაობს</string>
   <string name="morphe_music_lastfm_token_title">Last.fm ანგარიში</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">ავტორიზებულია როგორც %s. დააჭირეთ ანგარიშის სამართავად</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">ავტორიზაციისთვის შეიყვანეთ თქვენი Last.fm მონაცემები</string>
@@ -789,7 +790,7 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_lyrics_cache_offsets_cleared">დროებითი ოფსეტები გასუფთავებულია</string>
   <string name="morphe_music_lyrics_cache_confirm_all">წაშალოთ ამ მოწყობილობაზე შენახული მთელი ქეშირებული ლირიკის მონაცემები %1$s მბ (%2$s ელემენტი)?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">ტექსტების ავტომატური ჩამოტვირთვა ჩამოტვირთვისას</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">შეინახეთ ტექსტები ცალკე გადმოწერილ სულებსა და ფლეილისტებისთვის, წაშალეთ ისინი გადმოწერის წაშლისას და დაამატეთ ექსპორტირებულ აუდიო ფაილებსින්</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">შეინახეთ ტექსტები ცალკე გადმოწერილი სიმღერებისა და ფლეილისტებისთვის, მათ შორის უკვე გადმოწერილი ფაილებისთვის, წაშალეთ ისინი გადმოწერის წაშლისას და დაამატეთ ექსპორტირებულ აუდიო ფაილებს</string>
   <string name="morphe_music_lyrics_download_notif_title">ოფლაინ ტექსტები</string>
   <string name="morphe_music_lyrics_download_notif_finding">ოფლაინ ტექსტების მოსაძებნი სიმღერები...</string>
   <string name="morphe_music_lyrics_download_notif_progress">ოფლაინ ტექსტების შენახვა (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_transcribe_aligning">გასწორება მიმდინარეობს</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">გასწორების გამოყენება</string>
   <string name="morphe_music_lyrics_transcribe_prompt">მოითხოვეთ QuickLRC ტრანსკრიფცია</string>
+  <string name="morphe_music_lyrics_none_available">ტექსტები ხელმისაწვდომი არ არის</string>
+  <string name="morphe_music_lyrics_instrumental">ინსტრუმენტული</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">იიპოას ინსტრუმენტალი</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">ინსტრუმენტალური ტრეკების შემთხვევაში, ტექსტების გვერდზე ტექსტის ნაცვლად გამოჩნდება \"ინსტრუმენტალი\"</string>
   <string name="morphe_music_lyrics_transcribe_working">ტრანსკრიფცია მიმდინარეობს</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">ტრანსკრიფცია გაუქმდა</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">ტრანსკრიფცია შესაძლებელია მხოლოდ YouTube-დან ჩართული ტრეკებისთვის</string>
@@ -1294,7 +1299,8 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
 
 Crossfade-ის ჩართვა თქვენთვის შეცვლის ამ პარამეტრებს. პარამეტრებიდან გასვლისას აპლიკაცია გადატვირთავს."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">ჩართვა</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">PoToken-ის გარე პროვაიდერი (PotHelper) არ გამოიყენება, როდესაც ჩართულია \'ვიდეო ნაკადების იმიტაცია\'</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" გამორთვება</string>
   <string name="morphe_music_crossfade_setup_dialog_title">crossfade-ის გამართვა</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ს სჭირდება \'ვიდეო ნაკადების იმიტაციის\' პატჩი. ხელახლა დააპატჩეთ აპლიკაცია მისი ჩართვით</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

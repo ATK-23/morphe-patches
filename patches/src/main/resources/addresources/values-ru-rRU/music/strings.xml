@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Адрес API ListenBrainz. Измените его, чтобы использовать совместимый с ListenBrainz сервер с собственным хостингом, например Maloja или Koito. Пример: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Добавить понравившиеся треки в Last.fm</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Автоматически отмечать треки как любимые в Last.fm, когда вы ставите им \"Нравится\" в YouTube Music (и снимать отметку, когда убираете \"Нравится\" или ставите \"Не нравится\")</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: отметить треки как «Понравившиеся» через это приложение больше нельзя. Скробблинг по-прежнему работает</string>
   <string name="morphe_music_lastfm_token_title">Аккаунт Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Вы вошли в систему как %s. Нажмите, чтобы управлять аккаунтом</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Введите свои учетные данные Last.fm для входа</string>
@@ -789,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Временные смещения очищены</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Удалить весь кэш данных о текстах песен на этом устройстве: %1$s МБ (элементов: %2$s)?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автозагрузка текстов песен при скачивании</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сохранять тексты песен отдельно для загруженных песен и плейлистов, удалять их при удалении загрузки и добавлять в экспортированные аудиофайлы</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сохранять тексты песен отдельно для загруженных песен и плейлистов, включая существующие загрузки, удалять их при удалении загрузки и добавлять их к экспортированным аудиофайлам</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн-тексты песен</string>
   <string name="morphe_music_lyrics_download_notif_finding">Поиск песен для офлайн-текстов...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Сохранение офлайн-текстов (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Выравнивается</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Применить выравнивание</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запросить расшифровку в QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Тексты песен недоступны</string>
+  <string name="morphe_music_lyrics_instrumental">Инструментальная композиция</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Показывать «Инструментал»</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Отображает надпись \"Инструментал\" на странице с текстом для инструментальных треков вместо текста песни</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибируется</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Расшифровка отменена</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Можно транскрибировать только треки, воспроизводимые с YouTube</string>
@@ -1294,7 +1299,8 @@ Second \"item\" text"</string>
 
 Включение плавного перехода изменит эти настройки за вас. Приложение перезапустится, когда вы выйдете из настроек."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Включить</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Внешний поставщик PoToken (PotHelper) не используется, когда включена \"Подмена видеопотоков\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Спуфинг потока Morphe MicroG\" будет отключен</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка плавного перехода</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Для плавного перехода нужен патч \"Spoof video streams\". Пропатчите приложение заново, включив его</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

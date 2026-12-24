@@ -15,6 +15,7 @@ import android.os.Build;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextUtils;
+import android.util.LruCache;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -24,6 +25,7 @@ import androidx.annotation.RequiresApi;
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +33,7 @@ import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.ElementHostsPatch.DrawnText;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -137,6 +140,13 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * Interface added during patching to the class of the parsed messages, such as a parsed element.
+     */
+    public interface ParsedMessageInterface {
+        byte[] patch_encode();
+    }
+
+    /**
      * Interface added to the RenderNext node tree processor class during patching.
      */
     public interface NodeTreeProcessorInterface {
@@ -144,6 +154,16 @@ public final class RenderNextElementsPatch {
          * Measures the node again, and resizes its element if the size changed.
          */
         void patch_relayoutNode(int nodeId);
+    }
+
+    /**
+     * Interface added to the RenderNext root view class during patching.
+     */
+    public interface RootViewInterface {
+        /**
+         * Changes the size that the view measured itself with. Must be called while the view is measured.
+         */
+        void patch_setMeasuredSize(int width, int height);
     }
 
     /**
@@ -187,6 +207,13 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * Interface added during patching to the RenderNext paint unit class that draws an animation,
+     * such as the like button of a liked Short.
+     */
+    public interface AnimationPaintUnitInterface {
+    }
+
+    /**
      * Interface added during patching to the RenderNext paint unit class that draws an animated number,
      * such as the like count of the player.
      */
@@ -202,6 +229,25 @@ public final class RenderNextElementsPatch {
      */
     public record DrawnImage(Object unit, @Nullable Drawable drawable, Rect bounds) {
     }
+
+    /**
+     * The size that a root view measured an element with.
+     */
+    private record ElementSize(byte[] element, int width, int height) {
+    }
+
+    /**
+     * The sizes of the elements that the node tree processors draw. Used only on the main thread.
+     */
+    private static final Map<Object, ElementSize> measuredSizes = new WeakHashMap<>();
+
+    /**
+     * The sizes that the elements whose text over an image was measured again had before,
+     * see {@link #relayoutText(View, Object)}. By the hash of the element, as the lists keep the size of
+     * an element, and use it again when they show the element with another processor and root view.
+     * Used only on the main thread.
+     */
+    private static final LruCache<Integer, ElementSize> relayoutSizes = new LruCache<>(200);
 
     /**
      * The element that each RenderNext node tree processor draws, as the list passed it to the processor.
@@ -249,6 +295,21 @@ public final class RenderNextElementsPatch {
      */
     public static void setProcessorElement(Object processor, byte[] element) {
         processorElements.put(processor, element);
+    }
+
+    /**
+     * Injection point.
+     * Same as {@link #setProcessorElement(Object, byte[])}, for an element that is already parsed,
+     * such as an item of a horizontal shelf.
+     */
+    public static void setProcessorParsedElement(Object processor, Object element) {
+        try {
+            if (element instanceof ParsedMessageInterface message) {
+                setProcessorElement(processor, message.patch_encode());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setProcessorParsedElement failure", ex);
+        }
     }
 
     /**
@@ -388,13 +449,20 @@ public final class RenderNextElementsPatch {
 
     /**
      * @return The identifier of an element, such as video_metadata.eml-fe, which is the start of the first text
-     *         with a template name, such as video_metadata.eml-fe|e9138002c0b28eb4. Null if none is found.
+     *         with a template name, such as video_metadata.eml-fe|e9138002c0b28eb4, or lockup.e-w|a8d3a40ddfa892c1
+     *         of a newer A/B test. Null if none is found.
      */
     @Nullable
-    static String findElementIdentifier(byte[] element) {
+    public static String findElementIdentifier(byte[] element) {
         for (int index = indexOfTemplateExtension(element, 0); index >= 0;
              index = indexOfTemplateExtension(element, index + 1)) {
             int end = index + TEMPLATE_EXTENSION.length;
+            if (end + 1 < element.length && element[end] == 'm' && element[end + 1] == 'l') {
+                end += 2;
+            } else if (end < element.length && element[end] != '-' && element[end] != '|') {
+                // Another text, such as a file name.
+                continue;
+            }
             while (end < element.length && isIdentifierChar(element[end])) {
                 end++;
             }
@@ -427,7 +495,10 @@ public final class RenderNextElementsPatch {
         return null;
     }
 
-    private static final byte[] TEMPLATE_EXTENSION = ".eml".getBytes(StandardCharsets.US_ASCII);
+    /**
+     * Start of the extension of the template names, which is ".eml", or ".e" in a newer A/B test.
+     */
+    private static final byte[] TEMPLATE_EXTENSION = ".e".getBytes(StandardCharsets.US_ASCII);
 
     private static int indexOfTemplateExtension(byte[] bytes, int from) {
         outer:
@@ -546,6 +617,13 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * @return If the RenderNext paint unit draws an animation, such as the like button of a liked Short.
+     */
+    public static boolean isAnimation(Object unit) {
+        return unit instanceof AnimationPaintUnitInterface;
+    }
+
+    /**
      * @return The paint units drawn by a RenderNext view itself, not by its child views, in drawing order,
      *         such as its texts, images and backgrounds. The paint units of its layers are included,
      *         not the layers. Empty if the view is not a RenderNext view.
@@ -600,14 +678,116 @@ public final class RenderNextElementsPatch {
 
     /**
      * Measures a RenderNext text again, and resizes its element if the text size changed.
+     * RenderNext sometimes also adds the position of a text over an image to the height of the element, such as
+     * the title over the thumbnail of a Short, which leaves an empty space below it. The element keeps its height then,
+     * as the number of lines of such a text does not change it.
      * Must be called on the main thread.
      *
      * @param view The view that draws the text paint unit.
      */
     public static void relayoutText(View view, Object unit) {
-        if (getRootViewProcessor(getRootView(view)) instanceof NodeTreeProcessorInterface tree
+        View root = getRootView(view);
+        if (getRootViewProcessor(root) instanceof NodeTreeProcessorInterface tree
                 && unit instanceof PaintUnitInterface paintUnit) {
+            ElementSize size = measuredSizes.get(tree);
+            byte[] element = processorElements.get(tree);
+            final boolean overImage = isOverImage(root, getBoundsInRoot(root, view, getBounds(view, unit)));
+            // The list can pass the same element again.
+            final boolean measured = size != null && Arrays.equals(size.element, element);
+            if (overImage && measured && getRelayoutSize(element) == null) {
+                relayoutSizes.put(Arrays.hashCode(element), size);
+            }
+            Logger.printDebug(() -> "Measuring text again of RenderNext element: " + describeElement(element)
+                    + " size: " + root.getMeasuredWidth() + 'x' + root.getMeasuredHeight()
+                    + " over image: " + overImage + " size known: " + measured);
             tree.patch_relayoutNode(paintUnit.patch_getNodeId());
+        }
+    }
+
+    private static Rect getBoundsInRoot(View root, View view, Rect bounds) {
+        while (view != root && view.getParent() instanceof View parent) {
+            bounds.offset(view.getLeft(), view.getTop());
+            view = parent;
+        }
+        return bounds;
+    }
+
+    /**
+     * The image can be drawn by another view of the element than the text.
+     *
+     * @param bounds Where a paint unit is drawn, relative to the view.
+     * @return If the paint unit is drawn within an image that the view or its child views draw.
+     */
+    private static boolean isOverImage(View view, Rect bounds) {
+        for (DrawnImage image : getDrawnImages(view)) {
+            if (image.bounds().contains(bounds)) {
+                return true;
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                Rect childBounds = new Rect(bounds);
+                childBounds.offset(-child.getLeft(), -child.getTop());
+                if (isOverImage(child, childBounds)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return The identifier and the hash of the element, which tells the elements of a list apart in the logs.
+     */
+    public static String describeElement(byte[] element) {
+        return findElementIdentifier(element) + '@' + Integer.toHexString(Arrays.hashCode(element));
+    }
+
+    /**
+     * @return The size that the element had before its text was measured again, or null if it was not.
+     */
+    @Nullable
+    private static ElementSize getRelayoutSize(byte[] element) {
+        if (relayoutSizes.size() == 0) {
+            return null;
+        }
+        ElementSize size = relayoutSizes.get(Arrays.hashCode(element));
+        return size != null && Arrays.equals(size.element, element) ? size : null;
+    }
+
+    /**
+     * Injection point.
+     * Called on the main thread after a RenderNext root view measured itself.
+     */
+    public static void onRootViewMeasured(View root) {
+        try {
+            Object processor = getRootViewProcessor(root);
+            byte[] element = processor == null ? null : processorElements.get(processor);
+            final int width = root.getMeasuredWidth();
+            final int height = root.getMeasuredHeight();
+            if (element == null || width == 0 || height == 0) {
+                return;
+            }
+            ElementSize size = getRelayoutSize(element);
+            if (size != null && size.width == width && height > size.height
+                    && root instanceof RootViewInterface rootView) {
+                Logger.printDebug(() -> "Kept height of RenderNext element: " + size.height + " instead of: " + height
+                        + " element: " + describeElement(element));
+                rootView.patch_setMeasuredSize(size.width, size.height);
+                return;
+            }
+            ElementSize measured = measuredSizes.get(processor);
+            if (measured == null || measured.element != element || measured.width != width || measured.height != height) {
+                if (measured != null && measured.width == width && measured.height != height
+                        && Arrays.equals(measured.element, element)) {
+                    Logger.printDebug(() -> "Height of RenderNext element changed from: " + measured.height
+                            + " to: " + height + " element: " + describeElement(element));
+                }
+                measuredSizes.put(processor, new ElementSize(element, width, height));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRootViewMeasured failure", ex);
         }
     }
 
@@ -937,11 +1117,25 @@ public final class RenderNextElementsPatch {
     }
 
     /**
+     * @return Where a RenderNext view draws its texts and images, see {@link ElementHostsPatch#getDrawnBounds(View)}.
+     */
+    static List<Rect> getDrawnBounds(View view, PaintUnitsInterface paintUnits) {
+        List<Rect> drawnBounds = new ArrayList<>();
+        for (DrawnText text : getDrawnTexts(view, paintUnits)) {
+            drawnBounds.add(new Rect(text.bounds()));
+        }
+        for (DrawnImage image : getDrawnImages(view)) {
+            drawnBounds.add(new Rect(image.bounds()));
+        }
+        return drawnBounds;
+    }
+
+    /**
      * @return A hash of the paint units drawn by a RenderNext view itself, and of their loaded images,
      *         see {@link ElementHostsPatch#getDrawnContentHash(View)}.
      */
     static int getDrawnUnitsHash(PaintUnitsInterface paintUnits) {
-        final int[] hash = {0};
+        int[] hash = {0};
         forEachDrawnUnit(paintUnits, unit -> {
             hash[0] = 31 * hash[0] + System.identityHashCode(unit);
             if (unit instanceof ImagePaintUnitInterface imageUnit) {

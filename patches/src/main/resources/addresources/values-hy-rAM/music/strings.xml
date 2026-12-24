@@ -584,6 +584,7 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-ի հասցեն։ Փոխեք սա՝ ListenBrainz-ի հետ համատեղելի սեփական սերվեր օգտագործելու համար, օրինակ՝ Maloja-ն կամ Koito-ն։ Օրինակ՝ https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Սիրել հավանած թրեկները</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Ավտոմատ կերպով սիրեք թրեկները Last.fm-ում, երբ դրանք հավանում եք YouTube Music-ում (և հեռացրեք սերը, երբ հավանանքը հեռացնում եք կամ նշում եք որպես «չհավանած»),</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm. Նವೆլացված տրեկները այլևս հնարավոր չէ նշել որպես սիրված այս հավելվածից: Scrobbling-ը դեռ աշխատում է</string>
   <string name="morphe_music_lastfm_token_title">Last.fm հաշիվ</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Մուտք եք գործել որպես %s: Հպվեք հաշիվը կառավարելու համար</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Մուտք գործելու համար մուտքագրեք ձեր Last.fm տվյալները</string>
@@ -789,7 +790,7 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ժամանակավոր շեղումները մաքրվեցին</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ջնջե՞լ այս սարքի վրա պահվող %1$s ՄԲ-ն (%2$s տարր) բոլոր քեշավորված երգերի տեքստերի տվյալները։</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ավտոմատ ներբեռնել տեքստերը ներբեռնման ժամանակ</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Պահպանել տեքստերը առանձին ներբեռնված երգերի և ցուցակների համար, հեռացնել դրանք ներբեռնումը ջնջելիս և ավելացնել արտահանված աուդիո ֆայլերին</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Պահպանել տեքստերը առանձին ներբեռնված երգերի և ցուցակների համար, ներառյալ գոյություն ունեցող ներբեռնումները, հեռացնել դրանք ներբեռնման ջնջման ժամանակ և ավելացնել արտահանված աուդիո ֆայլերին</string>
   <string name="morphe_music_lyrics_download_notif_title">Օֆլայն տեքստեր</string>
   <string name="morphe_music_lyrics_download_notif_finding">Փնտրվում են երգեր օֆլայն տեքստերի համար...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Պահպանվում են օֆլայն տեքստերը (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_transcribe_aligning">Համապատասխանեցում</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Կիրառել համապատասխանեցումը</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Հարցումել QuickLRC տրանսկրիպցիա</string>
+  <string name="morphe_music_lyrics_none_available">Տեքստերը հասանելի չեն</string>
+  <string name="morphe_music_lyrics_instrumental">Ինստրումենտալ</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Ցուցադրել instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumental տրեկների համար լիրիկայի էջում ցուցադրում է \"Instrumental\" լիրիկայի փոխարեն</string>
   <string name="morphe_music_lyrics_transcribe_working">Տրանսկրիպցիա</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Տրանսկրիպցիան չեղարկվեց</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Միայն YouTube-ից նվագարկվող տրեկները կարող են տրանսկրիբացվել</string>
@@ -1294,7 +1299,8 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
 
 Crossfade-ի միացումը փոխում է այս կարգավորումները ձեր փոխարեն: Հավելվածը կվերագործարկվի, երբ դուրս գաք կարգավորումներից։"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Միացնել</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Արտաքին PoToken պրովայդերը (PotHelper)-ը չի օգտագործվում, երբ միացված է \"Spoof video streams\"-ը</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\"-ը կանջատվի</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Կարգավորել crossfade-ը</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ին անհրաժեշտ է \"Spoof video streams\" փաթեթը: Փաթեթավորեք հավելվածը նորից՝ ներառելով այն</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

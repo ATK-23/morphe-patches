@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API 位址。將其更改為使用自行託管且與 ListenBrainz 相容的伺服器，例如 Maloja 或 Koito。範例：https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">對喜歡的歌曲按讚</string>
   <string name="morphe_music_lastfm_love_on_like_summary">當您在 YouTube Music 上對喜歡的歌曲按讚時，自動在 Last.fm 上讚好歌曲（以及在取消喜歡或不喜歡時移除讚好）</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm：此應用程式已不再支援將曲目標記為「喜歡」。Scrobbling 功能仍可正常運作</string>
   <string name="morphe_music_lastfm_token_title">Last.fm 帳戶</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">已作為 %s 登入。點擊以管理帳戶</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">輸入您的 Last.fm 憑證以登入</string>
@@ -697,8 +698,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃質感顯示播放器的操作按鈕，例如喜歡和分享，使其在動畫封面圖上仍清晰可見</string>
   <string name="morphe_music_sharp_album_art_corners_title">銳角專輯封面</string>
   <string name="morphe_music_sharp_album_art_corners_summary">將播放器的專輯封面顯示為直角而非圓角</string>
+  <string name="morphe_music_fullscreen_animated_player_title">全螢幕播放器</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">將所有動態封面顯示為播放器背景，並在 5 秒後或點選封面時隱藏播放器控制項</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_title">從全螢幕播放器中排除 Apple Music 專輯封面</string>
   <string name="morphe_music_fullscreen_exclude_apple_artwork_summary">在播放器封面之上以正方形顯示 Apple Music 專輯封面，或以 Apple Music 播放器風格顯示，而非作為大部分會被裁切掉的播放器背景</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">在全螢幕播放器中隱藏狀態列</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">在播放器控制項隱藏時隱藏狀態列</string>
   <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;將循環的 Canvas 影片顯示為播放器背景。使用您的 Spotify 權杖，與 Spotify 歌詞相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面藝術&lt;/b&gt;&lt;br&gt;在播放器封面之上顯示動畫專輯封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 影片片段&lt;/b&gt;&lt;br&gt;將循環的影片片段顯示為播放器背景。不需要帳戶，但 Yandex Music 並非在所有國家/地區都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先封面藝術&lt;/b&gt;&lt;br&gt;如果啟用了多個選項，當歌曲具有封面藝術時，將使用優先封面藝術。當播放器顯示影片時，不會顯示動畫封面藝術。&lt;br&gt;&lt;br&gt;&lt;b&gt;全螢幕播放器&lt;/b&gt;&lt;br&gt;將所有來源的動畫封面藝術顯示為播放器背景。播放控制項會在 5 秒後或點擊封面藝術時隱藏，並顯示一條包含歌曲、即時歌詞和進度的進度條。點擊以再次顯示控制項，或點擊歌詞以開啟歌詞。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃效果操作按鈕&lt;/b&gt;&lt;br&gt;將播放器的操作按鈕（如喜歡和分享）繪製為玻璃膠囊狀。無論是否使用動畫封面藝術均可運作。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責聲明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 並連接您的 Spotify 帳戶。請謹慎使用。</string>
   <!-- layout.applemusicplayer.appleMusicPlayerPatch -->
   <string name="morphe_music_apple_music_player_title">Apple Music 播放器</string>
@@ -785,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">已清除臨時偏移量</string>
   <string name="morphe_music_lyrics_cache_confirm_all">刪除儲存在此裝置上的 %1$s MB (%2$s 個項目) 所有快取歌詞數據？</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">下載時自動獲取歌詞</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">將歌詞分別儲存至已下載的歌曲和播放清單中，在刪除下載內容時同步刪除歌詞，並將其添加到匯出的音訊文件中</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">為下載的歌曲和播放清單單獨儲存歌詞，包括現有的下載內容，在刪除下載內容時將其移除，並將其添加到匯出的音訊檔案中</string>
   <string name="morphe_music_lyrics_download_notif_title">離線歌詞</string>
   <string name="morphe_music_lyrics_download_notif_finding">正在尋找離線歌詞的歌曲……</string>
   <string name="morphe_music_lyrics_download_notif_progress">正在儲存離線歌詞 (%1$s/%2$s)……</string>
@@ -1193,6 +1198,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">正在對齊</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">套用對齊</string>
   <string name="morphe_music_lyrics_transcribe_prompt">請求 QuickLRC 轉錄</string>
+  <string name="morphe_music_lyrics_none_available">沒有可用的歌詞</string>
+  <string name="morphe_music_lyrics_instrumental">純音樂</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">顯示純音樂</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">對於純音樂曲目，在歌詞頁面顯示 \"純音樂\" 而非歌詞</string>
   <string name="morphe_music_lyrics_transcribe_working">正在轉錄</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">轉錄已取消</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">僅可從 YouTube 播放的曲目才能進行轉錄</string>
@@ -1290,7 +1299,8 @@ Second \"item\" text"</string>
 
 開啟淡入淡出會為您更改這些設定。當您離開設定頁面時，應用程式將重新啟動。"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">開啟</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">當 \"偽裝影片串流\" 開啟時，不會使用外部 PoToken 提供者 (PotHelper)</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG 串流欺騙\" 將被關閉</string>
   <string name="morphe_music_crossfade_setup_dialog_title">設定淡入淡出</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">交叉淡入淡出需要 \"偽裝影片串流\" 修補。請重新為應用程式安裝包含該修補的修補檔</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

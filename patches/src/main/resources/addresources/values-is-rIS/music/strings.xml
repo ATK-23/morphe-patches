@@ -584,6 +584,7 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_listenbrainz_api_url_summary">API-slóð ListenBrainz. Breyttu þessu til að nota sjálfshostaðan ListenBrainz-samþætta palvelu, eins og Maloja eða Koito. Dæmi: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Elska lög sem þér líkar við</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Setur sjálfkrafa ást á lög á Last.fm þegar þú líkar við þau á YouTube Music (og fjarlægir hana þegar þú hættir að líka við þau eða mislíkar þau)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Liggur ekki lengur möguleiki á að merkja lög sem uppáhalds í gegnum þessa forrit. Scrobbling virkar enn</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Reikningur</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Innskráð(ur) sem %s. Ýttu hér til að stjórna reikningi</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Sláðu inn Last.fm notendanafnið þitt til að skrá inn</string>
@@ -789,7 +790,7 @@ Fyrsti dálkurinn er orðið, annar er lesturinn; aukadálkar og línur án tab 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tímabundnar færingar hreinsaðar</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eyða %1$s MB (%2$s atölyfum) af öllum vistuðum textagögnum á þessu tæki?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Sjálfvirkt að sækja texta við niðurherjun</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Vista texta sérstaklega fyrir hlaðnar lög og spilunarlista, fjarlægðu þá þegar hlaðin skrá er eytt og bættu þeim við útföruð hljóðskrár</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Vista texta sérstaklega fyrir niðurhlaðna lög og spilalista, þar meðal núverandi niðurhjaldir, fjarlægðu þá þegar niðurhal er eytt og bættu þeim við útförað hljóðskrá</string>
   <string name="morphe_music_lyrics_download_notif_title">Textar utan nets</string>
   <string name="morphe_music_lyrics_download_notif_finding">Leita að lögum fyrir texta utan nets...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Vista texta utan nets (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Tappaðu tvífallt hér að neðan til að skrá SponsorBlock hluta"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Jafna</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Beita jöfnun</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Biðja QuickLRC um umritun</string>
+  <string name="morphe_music_lyrics_none_available">Enginn texti tiltækur</string>
+  <string name="morphe_music_lyrics_instrumental">Hljóðlagaverk</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Sýna hljóðlög</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Sýnir \"Hljóðlag\" á textasíðunni fyrir tónlistalög án söngs í stað texta</string>
   <string name="morphe_music_lyrics_transcribe_working">Umrita</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Umritun hætt</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Aðeins lög sem spiluð eru frá YouTube er hægt að umrita</string>
@@ -1294,7 +1299,8 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
 
 Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið endurræsir sig þegar þú yfirgefir stillingarnar."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Kveikja á</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Hinn ytra PoToken veitandi (PotHelper) er ekki notaður þegar \"Spoof video streams\" er virkt</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG straumsherming\" verður slökkuð</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \"Spoof video streams\" patchið. Patchið appið aftur með því innifalið</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

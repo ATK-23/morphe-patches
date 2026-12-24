@@ -584,6 +584,7 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-adresse. Ændr dette for at bruge en selv-hosted ListenBrainz-kompatibel server, såsom Maloja eller Koito. Eksempel: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Elsk sange, du synes godt om</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatisk elsk sange på Last.fm, når du synes godt om dem på YouTube Music (og fjern elsk, når du ikke synes godt om dem eller disliker dem)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Likede numre kan ikke længere markeres som elskede fra denne app. Scrobbling virker stadig</string>
   <string name="morphe_music_lastfm_token_title">Last.fm-konto</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Logget ind som %s. Tryk for at administrere konto</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Indtast dine Last.fm-oplysninger for at logge ind</string>
@@ -789,7 +790,7 @@ Den første kolonne er ordet, den anden dets aflæsning; ekstra kolonner og linj
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsets ryddet</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Slet %1$s MB (%2$s elementer) af alle cachede sangtekstdata gemt på denne enhed?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Hent automatisk sangtekster ved download</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gem sangtekster separat for downloadede sange og playlister, fjern dem, når en download slettes, og tilføj dem til eksporterede lydfiler</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gem sangtekster separat for downloadede sange og playlister, inklusive eksisterende downloads, fjern dem, når en download slettes, og tilføj dem til eksporterede lydfiler</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline sangtekster</string>
   <string name="morphe_music_lyrics_download_notif_finding">Finder sange til offline sangtekster...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Gemmer offline sangtekster (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Tryk to gange nedenfor for at optage et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Justerer</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Anvend justering</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Anmod om QuickLRC-transskription</string>
+  <string name="morphe_music_lyrics_none_available">Ingen sangtekster tilgængelige</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Vis instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Viser \"Instrumental\" på sangtekstsiden for instrumentale numre i stedet for sangtekster</string>
   <string name="morphe_music_lyrics_transcribe_working">Transskriberer</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transskription annulleret</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Kun spor, der afspilles fra YouTube, kan transskriberes</string>
@@ -1294,7 +1299,8 @@ Sangteksterne stammer fra tredjepartstjenester, som ikke er tilknyttet, sponsore
 
 Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, når du forlader indstillingerne."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Slå til</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Den eksterne PoToken-udbyder (PotHelper) bruges ikke, mens \"Spoof video streams\" er slået til</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" vil blive slået fra</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Opsæt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kræver \"Spoof video streams\"-patchet. Patch appen igen med dette inkluderet</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

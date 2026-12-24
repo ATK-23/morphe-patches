@@ -584,6 +584,7 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_listenbrainz_api_url_summary">Adresa ListenBrainz API-ja. Promijenite ovo kako biste koristili samostalno hostirani poslužitelj kompatibilan s ListenBrainz-om, kao što su Maloja ili Koito. Primjer: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Voli lajkane pjesme</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatski označi pjesme s ljubavlju na Last.fm kada ih označite sviđa mi se na YouTube Musicu (i ukloni ljubav kada uklonite sviđa mi se ili označite ne sviđa mi se)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Omiljene skladbe više nije moguće označiti kao voljene putem ove aplikacije. Scrobbling i dalje radi</string>
   <string name="morphe_music_lastfm_token_title">Last.fm račun</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Prijavljeni ste kao %s. Dodirnite za upravljanje računom</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Unesite svoje vjerodajnice za Last.fm za prijavu</string>
@@ -789,7 +790,7 @@ Prvi stupac je riječ, drugi njezin izgovor; dodatni stupci i redci bez tabulato
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomaci su očišćeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s stavki) svih predmemoriranih podataka o tekstovima pjesama pohranjenih na ovom uređaju?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatsko dohvaćanje teksta pjesama pri preuzimanju</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spremi tekstove odvojeno za preuzete pjesme i liste za reprodukciju, ukloni ih kada se preuzimanje izbriše i dodaj ih u izveze audio datoteka</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Spremi tekstove odvojeno za preuzete pjesme i liste za reprodukciju, uključujući postojeće preuzimanja, ukloni ih kada se preuzimanje izbriše i dodaj ih u izvezené audio datoteke</string>
   <string name="morphe_music_lyrics_download_notif_title">Tekstovi izvan mreže</string>
   <string name="morphe_music_lyrics_download_notif_finding">Tražim pjesme za tekstove izvan mreže...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Spremanje tekstova izvan mreže (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Dodirnite ispod dvaput za snimanje SponsorBlock segmenta"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Poravnavanje</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Primijenite poravnanje</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Zatražite transkripciju QuickLRC-a</string>
+  <string name="morphe_music_lyrics_none_available">Nema dostupnih tekstova</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalna</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Prikaži instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na stranici s tekstovima za instrumentalne skladbe prikazuje \"Instrumental\" umjesto teksta</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribiranje</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkribiranje je otkazano</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Mogu se transkribirati samo pjesme reproducirane s YouTubea</string>
@@ -1294,7 +1299,8 @@ Tekstovi pjesama dolaze od usluga trećih strana koje nisu povezane, sponsoriran
 
 Uključivanje crossfadea mijenja ove postavke za vas. Aplikacija se ponovno pokreće kada napustite postavke."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Uključi</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Vanjski PoToken pružatelj (PotHelper) ne koristi se dok je opcija \"Spoof video streams\" uključena</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG spoofanje streama\" će biti isključeno</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Postavi crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Za Crossfade je potreban zakrpa \'Spoof video streams\'. Ponovno zakrpite aplikaciju s uključenim zakrpom</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

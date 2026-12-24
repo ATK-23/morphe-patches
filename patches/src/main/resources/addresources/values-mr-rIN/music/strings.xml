@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API पत्ता. Maloja किंवा Koito सारखा स्व-होस्टेड ListenBrainz-सुसंगत सर्व्हर वापरण्यासाठी हे बदला. उदाहरण: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">आवडलेली गाणी Last.fm वर आवडवा</string>
   <string name="morphe_music_lastfm_love_on_like_summary">जेव्हा तुम्ही YouTube Music वर गाणी पसंत करता तेव्हा Last.fm वर आपोआप गाणी आवडवा (आणि नापसंत केल्यावर आवड काढून टाकली जाईल)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: आवडलेल्या ट्रॅकना या ॲपमधून आता \'love\' करता येणार नाही. स्क्रॉब्लिंग अजूनही कार्य करत आहे</string>
   <string name="morphe_music_lastfm_token_title">लास्ट.एफएम खाते</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">%s म्हणून लॉग इन केले. खाते व्यवस्थापित करण्यासाठी टॅप करा</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">लॉग इन करण्यासाठी तुमचे लास्ट.एफएम क्रेडेन्शियल्स प्रविष्ट करा</string>
@@ -693,6 +694,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_glass_action_buttons_title">ग्लास क्रिया बटणे</string>
+  <string name="morphe_music_glass_action_buttons_summary">प्लेयरची क्रिया बटणे, जसे की लाइक आणि शेअर, काचेच्या शैलीत दाखवते, जेणेकरून ॲनिमेटेड कलाकृतींवर ती वाचण्यास सोपी राहतील</string>
   <string name="morphe_music_sharp_album_art_corners_title">अल्बम आर्टचे टोकदार कोपरे</string>
   <string name="morphe_music_sharp_album_art_corners_summary">गोल कोपऱ्यांऐवजी प्लेयरचे अल्बम आर्ट चौकोनी कोपऱ्यांसह दर्शवते</string>
   <string name="morphe_music_fullscreen_animated_player_title">फुल-स्क्रीन प्लेयर</string>
@@ -787,7 +790,7 @@ Rime Wordlist ने कोणत्या याद्या वाचाव्
   <string name="morphe_music_lyrics_cache_offsets_cleared">तात्पुरते ऑफसेट्स क्लियर झाले</string>
   <string name="morphe_music_lyrics_cache_confirm_all">या डिव्हाइसवर साठवलेला %1$s MB (%2$s आयटम्स) सर्व कॅश केलेले लिरिक्स डेटा हटवायचे आहेत?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">डाउनलोड करताना गाण्यांचे बोल आपोआप मिळवा</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">डाउनलोड केलेल्या गाण्यांसाठी आणि प्लेलिस्टसाठी लिरिक्स स्वतंत्रपणे सेव्ह करा, डाउनलोड डिलीट केल्यावर ते काढून टाका आणि एक्सपोर्ट केलेल्या ऑडिओ फाइल्समध्ये ते जोडा</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">डाउनलोड केलेल्या गाण्यांसाठी आणि प्लेलिस्टसाठी गीत स्वतंत्रपणे जतन करा, ज्यामध्ये विद्यमान डाउनलोड्सचा समावेश आहे, डाउनलोड हटवल्यावर ते काढून टाका आणि एक्सपोर्ट केलेल्या ऑडिओ फाइल्समध्ये ते जोडा</string>
   <string name="morphe_music_lyrics_download_notif_title">ऑफलाइन लिरिक्स</string>
   <string name="morphe_music_lyrics_download_notif_finding">ऑफलाइन लिरिक्ससाठी गाणी शोधत आहे...</string>
   <string name="morphe_music_lyrics_download_notif_progress">ऑफलाइन लिरिक्स सेव्ह होत आहेत (%1$s/%2$s)...</string>
@@ -1195,6 +1198,10 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_lyrics_transcribe_aligning">अलाइन होत आहे</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">अलाइनमेंट लागू करा</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC ट्रान्स्क्रिप्शनची विनंती करा</string>
+  <string name="morphe_music_lyrics_none_available">गीत उपलब्ध नाहीत</string>
+  <string name="morphe_music_lyrics_instrumental">इन्स्ट्रुमेंटल</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">इन्स्ट्रुमेंटल दाखवा</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">इन्स्ट्रुमेंटल ट्रॅकसाठी लिरिक्स पेजवर लिरिक्सऐवजी \"इन्स्ट्रुमेंटल\" दाखवते</string>
   <string name="morphe_music_lyrics_transcribe_working">ट्रान्स्क्राइब होत आहे</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">ट्रान्स्क्रिप्शन रद्द केले</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">केवळ YouTube वरून प्ले केलेल्या ट्रॅक्सचे ट्रान्स्क्रिप्शन केले जाऊ शकते</string>
@@ -1292,7 +1299,8 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
 
 क्रॉसफेड चालू केल्याने तुमच्यासाठी या सेटिंग्ज बदलल्या जातात. तुम्ही सेटिंग्जमधून बाहेर पडल्यावर ॲप रीस्टार्ट होईल."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">चालू करा</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' सुरू असताना बाह्य PoToken प्रदाता (PotHelper) वापरला जात नाही</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' बंद केले जाईल</string>
   <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफेड सेटअप करा</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade साठी \'Spoof video streams\' पॅचची आवश्यकता आहे. तो समाविष्ट करून पुन्हा ॲप पॅच करा</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -584,6 +584,7 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_listenbrainz_api_url_summary">Địa chỉ ListenBrainz API. Thay đổi mục này để sử dụng máy chủ tương thích ListenBrainz tự lưu trữ, chẳng hạn như Maloja hoặc Koito. Ví dụ: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Đồng bộ các bài hát đã thích</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Tự động đánh dấu bài hát là Yêu thích trên Last.fm khi bạn bấm thích chúng trên YouTube Music (và bỏ đánh dấu Yêu thích khi bỏ thích hoặc bấm không thích bài hát)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Các bài hát yêu thích không còn có thể được đánh dấu yêu thích từ ứng dụng này. Tính năng Scrobbling vẫn hoạt động</string>
   <string name="morphe_music_lastfm_token_title">Tài khoản Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Đã đăng nhập với tài khoản %s. Bấm để quản lý tài khoản</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Nhập thông tin tài khoản Last.fm để đăng nhập</string>
@@ -789,7 +790,7 @@ Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và d�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Đã xóa các độ lệch tạm thời</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Xóa %1$s MB (%2$s mục) tất cả dữ liệu lời bài hát lưu trong bộ nhớ đệm trên thiết bị này?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Tự động lấy lời bài hát khi tải xuống</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lưu lời bài hát riêng cho các bài hát và danh sách phát đã tải xuống, xóa chúng khi bản tải xuống bị xóa và thêm chúng vào các tệp âm thanh được xuất ra</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Lưu lời bài hát riêng cho các bài hát và danh sách phát đã tải xuống, bao gồm cả các bản tải xuống hiện có, xóa chúng khi bản tải xuống bị xóa và thêm chúng vào các tệp âm thanh được xuất ra</string>
   <string name="morphe_music_lyrics_download_notif_title">Lời bài hát ngoại tuyến</string>
   <string name="morphe_music_lyrics_download_notif_finding">Đang tìm bài hát để lấy lời bài hát ngoại tuyến...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Đang lưu lời bài hát ngoại tuyến (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_transcribe_aligning">Đang căn chỉnh</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Áp dụng căn chỉnh</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Yêu cầu ghi âm QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Không có lời bài hát khả dụng</string>
+  <string name="morphe_music_lyrics_instrumental">Nhạc không lời</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Hiển thị Nhạc không lời</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Hiển thị \"Nhạc không lời\" trên trang lời bài hát cho các bản nhạc không lời thay vì lời bài hát</string>
   <string name="morphe_music_lyrics_transcribe_working">Đang ghi âm</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Đã hủy ghi âm</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Chỉ các bài hát phát từ YouTube mới có thể ghi âm</string>
@@ -1294,7 +1299,8 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
 
 Bật hiệu ứng chuyển bài sẽ thay đổi các cài đặt này cho bạn. Ứng dụng sẽ khởi động lại khi bạn thoát khỏi cài đặt."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Bật</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Nhà cung cấp PoToken bên ngoài (PotHelper) không được sử dụng khi \'Giả lập luồng video\' đang bật</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" sẽ bị tắt</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Thiết lập hiệu ứng chuyển bài</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade cần bản vá \'Giả lập luồng video\'. Hãy vá lại ứng dụng bao gồm cả bản vá này</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

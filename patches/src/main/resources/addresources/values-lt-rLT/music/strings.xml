@@ -584,6 +584,7 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API adresas. Pakeiskite jį, jei norite naudoti savo priegląudą ListenBrainz suderinamam serveriui, pavyzdžiui, „Maloja“ arba „Koito“. Pavyzdys: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Mėgti patikusius kūrinius</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatiškai pažymėti kūrinius kaip mėgstamus „Last.fm“, kai juos pažymite „Patinka“ „YouTube Music“ (ir pašalinti mėgstamo žymę, kai panaikinama „Patinka“ arba pažymima „Nepatinka“)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: per šią programėlę nebe galima pažymėti takinių kaip patinkančių. Scrobbling vis dar veikia</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Paskyra</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Prisijungta kaip %s. Palieskite, kad tvarkytumėte paskyrą</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Įveskite savo Last.fm duomenis, kad prisijungtumėte</string>
@@ -789,7 +790,7 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_cache_offsets_cleared">Laikini poslinkiai išvalyti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ištrinti %1$s MB (%2$s elementų) visų talpinamųjų dainų tekstų duomenų, saugomų šiame įrenginyje?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automatiškai gauti dainų tekstus atsisiunčiant</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Atskirtai išsaugoti dainų žodžius atsisiųstoms dainoms ir grosčių sąrašams, ištrinti juos ištrinant atsisiuntimą ir pridėti juos prie eksportuotų audio failų</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Atskiraite dainų žodžius atsisiuntusioms dainoms ir grosežiniams sąrašams, įskaitant esamus atsisiuntimus, pašalinkite juos ištrinus atsisiuntimą ir pridėkite juos prie eksportuotų audio failų</string>
   <string name="morphe_music_lyrics_download_notif_title">Tekstai offlain</string>
   <string name="morphe_music_lyrics_download_notif_finding">Ieškoma dainų offlain tekstams...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Išsaugoma offlain tekstai (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_transcribe_aligning">Sinchronizuojama</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Taikyti sinchronizavimą</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Prašyti QuickLRC transkribuoti</string>
+  <string name="morphe_music_lyrics_none_available">Žodžių nėra</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentalinis</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Rodyti instrumentalų</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumentalinių takelių žodžių puslapyje vietoj žodžių rodomas užrašas \"Instrumentalinis\"</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuojama</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcija atšaukta</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribuoti galima tik tuos kūrinius, kurie grojami iš YouTube</string>
@@ -1294,7 +1299,8 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
 
 Įjungus kryžminį išnykimą, šie nustatymai bus pakeisti automatiškai. Išejus iš nustatymų, programėlė bus perkelta."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Įjungti</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Išorinis PoToken tiekėjas (PotHelper) nėra naudojamas, kai įjungta funkcija \"Apsimuikavus vaizdo srautus\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG srautų klastojimas\" bus išjungtas</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfiguruoti kryžminį išnykimą</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Plyniam perėjimui reikalingas pataisymas „Spoof video streams“. Dar kartą pataisykite programėlę, įtraukę jį</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

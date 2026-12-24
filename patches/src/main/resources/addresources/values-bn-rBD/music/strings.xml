@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API অ্যাড্রেস। Maloja বা Koito-এর মতো একটি সেলফ-হোস্টেড ListenBrainz-সামঞ্জস্যপূর্ণ সার্ভার ব্যবহার করতে এটি পরিবর্তন করুন। উদাহরণ: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">লাইক করা ট্র্যাক লাভ করুন</string>
   <string name="morphe_music_lastfm_love_on_like_summary">আপনি YouTube Music-এ পছন্দ করলে Last.fm-এ স্বয়ংক্রিয়ভাবে ট্র্যাকগুলি পছন্দ করুন (এবং লাইক সরালে বা ডিসলাইক করলে পছন্দ বাতিল করুন)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: লাইক করা ট্র্যাকগুলো এই অ্যাপ থেকে আর লাভ করা যাবে না। স্ক্রোবলিং এখনও কাজ করছে</string>
   <string name="morphe_music_lastfm_token_title">Last.fm অ্যাকাউন্ট</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">আপনি %s হিসাবে লগ ইন করেছেন। অ্যাকাউন্ট পরিচালনা করতে ট্যাপ করুন</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">লগ ইন করতে আপনার Last.fm লগইন তথ্য লিখুন</string>
@@ -785,7 +786,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">অস্থায়ী অফসেট মুছে ফেলা হয়েছে</string>
   <string name="morphe_music_lyrics_cache_confirm_all">এই ডিভাইসে রাখা %1$s MB (%2$s আইটেম) সমস্ত ক্যাশ করা লিরিক্স ডেটা মুছে ফেলবেন?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">ডাউনলোডের সময় গানের কথা অটো-ফেচ করুন</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ডাউনলোড করা গান এবং প্লেলিস্টের জন্য লিরিক্স আলাদাভাবে সংরক্ষণ করুন, ডাউনলোড মুছে ফেললে সেগুলি সরিয়ে ফেলুন এবং এক্সপোর্ট করা অডিও ফাইলগুলিতে সেগুলি যোগ করুন</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">ডাউনলোড করা গান এবং প্লেলিস্টের জন্য লিরিক্স আলাদাভাবে সংরক্ষণ করুন, যার মধ্যে বিদ্যমান ডাউনলোডগুলোও অন্তর্ভুক্ত থাকবে, ডাউনলোড মুছে ফেললে সেগুলি সরিয়ে ফেলুন এবং এক্সপোর্ট করা অডিও ফাইলগুলিতে সেগুলি যোগ করুন</string>
   <string name="morphe_music_lyrics_download_notif_title">অফলাইন লিরিক্স</string>
   <string name="morphe_music_lyrics_download_notif_finding">অফলাইন লিরিক্সের জন্য গান খোঁজা হচ্ছে...</string>
   <string name="morphe_music_lyrics_download_notif_progress">অফলাইন লিরিক্স সংরক্ষণ করা হচ্ছে (%1$s/%2$s)...</string>
@@ -1193,6 +1194,10 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_transcribe_aligning">অ্যালাইন করা হচ্ছে</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">অ্যালাইনমেন্ট প্রয়োগ করুন</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC ট্রান্সক্রিপশন অনুরোধ করুন</string>
+  <string name="morphe_music_lyrics_none_available">কোনো লিরিক্স উপলভ্য নয়</string>
+  <string name="morphe_music_lyrics_instrumental">ইনস্ট্রুমেন্টাল</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">ইনস্ট্রুমেন্টাল দেখান</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">ইনস্ট্রুমেন্টাল ট্র্যাকের জন্য লিরিক্স পেজে লিরিক্সের পরিবর্তে \"ইনস্ট্রুমেন্টাল\" দেখায়</string>
   <string name="morphe_music_lyrics_transcribe_working">ট্রান্সক্রাইব করা হচ্ছে</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">ট্রান্সক্রিপশন বাতিল হয়েছে</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">শুধুমাত্র YouTube থেকে চালানো ট্র্যাকগুলি ট্রান্সক্রাইব করা যেতে পারে</string>
@@ -1290,7 +1295,8 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
 
 ক্রসফেড চালু করলে আপনার জন্য এই সেটিংসগুলো পরিবর্তিত হবে। আপনি যখন সেটিংস থেকে বেরিয়ে আসবেন তখন অ্যাপটি রিস্টার্ট হবে।"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">চালু করুন</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' চালু থাকলে এক্সটারনাল PoToken প্রোভাইডার (PotHelper) ব্যবহৃত হয় না</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' বন্ধ করা হবে</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ক্রসফেড সেট আপ করুন</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-এর জন্য \'Spoof video streams\' প্যাচ প্রয়োজন। এটি সহ অ্যাপটি পুনরায় প্যাচ করুন</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

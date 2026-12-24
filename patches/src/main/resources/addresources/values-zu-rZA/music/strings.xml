@@ -584,6 +584,7 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_listenbrainz_api_url_summary">Ikheli le-ListenBrainz API. Shintsha lokhu ukuze usebenzise iserver ehambisana ne-ListenBrainz eyenziwe wena, efana ne-Maloja noma i-Koito. Isibonelo: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Thanda amaculo athandwayo</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Thanda amaculo ngokuzenzakalelayo ku-Last.fm lapho uwa-like ku-YouTube Music (futhi suse i-love lapho u-unlike noma u-dislike)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Amaculo athandwayo angeke asathandwe kusukela kulolu hlelo. I-Scrobbling isasebenza</string>
   <string name="morphe_music_lastfm_token_title">I-akhawunti ye-Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Ungene njenge %s. Thinta ukuphatha i-akhawunti</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Faka imininingwane yakho ye-Last.fm ukuze ungene</string>
@@ -789,7 +790,7 @@ Inxuba yokuqala igama, yesibili ukufundwa kwalo; izinkhumu ezengeziwe nemigqa en
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ama-offset wesikhashana asulwe</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Susa ama-%1$s MB (%2$s izinto) wonke amazinga amazwi agcinwe kuleli device?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Zilande ngokuzenzakalelayo amazwi lapho udawuniloda</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gcina amazwi ngokuhlukile ezingomeni nasemahlelweni okuzwa adownilwe, uwasuse lapho ukudownilwa kususwa, futhi uwengeze emafaileni ezomsindo athunyelwe ngaphandle</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Gcina amazwi ngokuhlukaniseka emigidweni nasezincwadini zemigido ezilandiwe, kuhlanganise nezilandiwe manje, zisuse lapho ukulanda kususwa, futhi zengezwe emafailini ezomsindo athethwe</string>
   <string name="morphe_music_lyrics_download_notif_title">Amazwi engoma angasebenzisa offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Kufunwa izingoma zamagama engoma angasebenzisa offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Kulondolwa amazwi engoma angasebenzisa offline (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Thinta phansi kabili ukuze urekode isigaba se-SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Kuhleleka</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Sebisa i-alignment</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Cela ukubhalwa phansi kwe-QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Alikho amazwi atholakalayo</string>
+  <string name="morphe_music_lyrics_instrumental">Kwezinsimbi</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Khombisa iInstrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Khombisa \"Instrumental\" ekhasini lamazwi emiculo emicumbo engamazwi esikhundleni kwamazwi</string>
   <string name="morphe_music_lyrics_transcribe_working">Kubhalwa phansi</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Ukubhalwa phansi kukhanselwe</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Yizingoma ezidlala ku-YouTube kuphela ezingabhalwa phansi</string>
@@ -1294,7 +1299,8 @@ Amazwi ingoma avela ezinkundleni zangaphandle ezingahlobene ne-Morphe, ezingaxha
 
 Ukuvula i-crossfade kushintsha lezi zilungiselelo kuwe. I-app iqala kabusha lapho ushiya izilungiselelo."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Vula</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Umnikezi we-PoToken wangaphandle (PotHelper) akasetshenziswa ngenkathi i-\'Spoof video streams\' ivuliwe</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">i-\'Morphe MicroG stream spoofing\' izocishwa</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Lungisa i-crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">I-Crossfade lidinga i-patch ye-\'Spoof video streams\'. Patch-a uhlelo futhi ukufaka lokhu</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

@@ -584,6 +584,7 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_listenbrainz_api_url_summary">Alamat API ListenBrainz. Ubah ini untuk menggunakan server yang kompatibel dengan ListenBrainz yang dihosting sendiri, seperti Maloja atau Koito. Contoh: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Lagu-lagu yang disukai</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Secara otomatis menyukai lagu di Last.fm saat Anda menyukainya di YouTube Music (dan menghapus tanda suka saat tidak disukai atau diberi tanda tidak suka)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Trek yang disukai tidak bisa lagi diberi tanda suka dari aplikasi ini. Scrobbling tetap berfungsi</string>
   <string name="morphe_music_lastfm_token_title">Akun Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Telah masuk sebagai %s. Ketuk untuk mengelola akun</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Masukkan kredensial Last.fm Anda untuk masuk</string>
@@ -789,7 +790,7 @@ Kolom pertama adalah kata, kolom kedua adalah bacanya; kolom ekstra dan baris ta
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset sementara dihapus</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Hapus %1$s MB (%2$s item) dari semua data lirik cache yang tersimpan di perangkat ini?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Ambil lirik otomatis saat mengunduh</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara terpisah untuk lagu dan daftar putar yang diunduh, hapus lirik saat unduhan dihapus, dan tambahkan lirik ke berkas audio yang diekspor</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Simpan lirik secara terpisah untuk lagu dan daftar putar yang diunduh, termasuk unduhan yang sudah ada, hapus lirik saat unduhan dihapus, dan tambahkan ke file audio yang diekspor</string>
   <string name="morphe_music_lyrics_download_notif_title">Lirik offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Mencari lagu untuk lirik offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Menyimpan lirik offline (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Menyelaraskan</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Terapkan penyelarasan</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Permintaan transkripsi QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Tidak ada lirik yang tersedia</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Tampilkan Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Menampilkan \"Instrumental\" pada halaman lirik untuk trek instrumental, bukan lirik</string>
   <string name="morphe_music_lyrics_transcribe_working">Mentranskripsi</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsi dibatalkan</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Hanya trek yang diputar dari YouTube yang dapat ditranskripsi</string>
@@ -1294,7 +1299,8 @@ Lirik berasal dari layanan pihak ketiga yang tidak berafiliasi, disponsori, atau
 
 Mengaktifkan pudar silang akan mengubah pengaturan ini untuk Anda. Aplikasi akan dimulai ulang saat Anda keluar dari pengaturan."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aktifkan</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Penyedia PoToken eksternal (PotHelper) tidak digunakan saat \'Spoof video streams\' aktif</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\'Morphe MicroG stream spoofing\' akan dinonaktifkan</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Atur pudar silang</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade memerlukan patch \'Spoof video streams\'. Patch aplikasi lagi dengan menyertakannya</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1654,7 +1660,7 @@ Penyimpanan
   <string name="morphe_music_ask_music_voice_unavailable">Input suara tidak tersedia</string>
   <string name="morphe_music_ask_music_voice_listening">Mendengarkan…</string>
   <string name="morphe_music_ask_music_voice_stop">Hentikan</string>
-  <string name="morphe_music_ask_music_voice_no_match">Kurang jelas. Coba lagi</string>
+  <string name="morphe_music_ask_music_voice_no_match">Tidak terdengar. Coba lagi</string>
   <string name="morphe_music_ask_music_voice_permission">Izinkan mikrofon untuk berbicara dengan Ask Music</string>
   <string name="morphe_music_ask_music_sound_badge">Suara berubah</string>
   <string name="morphe_music_ask_music_sound_undo">Urungkan</string>

@@ -584,6 +584,7 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API manzili. Buni Maloja yoki Koito kabi ListenBrainz bilan mos keladigan shaxsiy serverdan foydalanish uchun o\'zgartiring. Misol: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Yoqtirilgan trekni yaxshi ko\'rish</string>
   <string name="morphe_music_lastfm_love_on_like_summary">YouTube Music da qo\'shiqni yoqtirganingizda uni Last.fm da avtomatik yoqtirish (yoqtirishni bekor qilganingizda yoki yoqtirmaganingizda esa olib tashlash)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Yoqtirilgan treklarni endi ushbu ilova orqali yoqtirib bo\'lmaydi. Skrobbling hali ham ishlamoqda</string>
   <string name="morphe_music_lastfm_token_title">Last.fm hisobi</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">%s sifatida kirdi. Hisobingizni boshqarish uchun bosing</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Last.fmga kirish uchun identifikatsiya ma\'lumotlaringizni kiriting</string>
@@ -789,7 +790,7 @@ Birinchi ustun so'z, ikkinchisi uning o'qilishi; qo'shimcha ustunlar va tab belg
   <string name="morphe_music_lyrics_cache_offsets_cleared">Vaqtinchalik siljishlar tozalandi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ushbu qurilmada saqlangan barcha keshdagi lirik ma\'lumotlarni (%1$s MB, %2$s ta element) o\'chirish?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yuklab olganda matnlarni avtomatik yuklash</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yuklab olingan qoƢiqlar va pleylistlar uchun matnlarni alohida saqlash, yuklab olingan fayl oƢchirilganda ularni ham oƢchirish va eksport qilingan audio fayllarga qoƢshish</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yuklab olingan qo\'shiqlar va pleylistlar uchun matnlarni alohida saqlash, jumladan mavjud yuklamalar uchun ham, yuklama o\'chirilganda ularni olib tashlash va eksport qilingan audio fayllarga qo\'shish</string>
   <string name="morphe_music_lyrics_download_notif_title">Oflayn matnlar</string>
   <string name="morphe_music_lyrics_download_notif_finding">Oflayn matnlar uchun qo\"shiqlar qidirilmoqda...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Oflayn matnlar saqlanmoqda (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ SponsorBlock segmentini yozish uchun pastga ikki marta bosing"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Tekislanmoqda</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Tekislikni qo\'llash</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyasini so\'rash</string>
+  <string name="morphe_music_lyrics_none_available">Matnlar mavjud emas</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Instrumentalni ko\'rsatish</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Instrumental treklar uchun matnlar sahifasida matnlar o\'rniga \"Instrumental\" yozuvini ko\'rsatadi</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripsiya qilinmoqda</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsiya bekor qilindi</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Faqat YouTube dan ijro etilgan treklar transkripsiya qilinishi mumkin</string>
@@ -1294,7 +1299,8 @@ Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tas
 
 Silliq ulashni yoqish ushbu sozlamalarni siz uchun o'zgartiradi. Sozlamalardan chiqqaningizda ilova qayta ishga tushadi."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Yoqish</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\"Spoof video streams\" yoqilganda tashqi PoToken provayderi (PotHelper) ishlatilmaydi</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" o\"chiriladi</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Silliq ulashni sozlash</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade uchun \"Spoof video streams\" patchi kerak. Ilovani ushbu patch bilan qayta patchlang</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

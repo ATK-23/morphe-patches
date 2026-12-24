@@ -584,6 +584,7 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_listenbrainz_api_url_summary">Adresa ListenBrainz API. Zmeňte ju, ak chcete použiť vlastný server kompatibilný s ListenBrainz, napríklad Maloja alebo Koito. Príklad: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Označovať páčiace sa skladby</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automaticky označujte skladby na Last.fm ako páčiace sa, keď sa vám páčia na YouTube Music (a odoberte označenie, keď sa vám nepáčia alebo sa vám prestanú páčiť)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Obľúbené skladby už nie je možné označiť ako obľúbené z tejto aplikácie. Scrobbling stále funguje</string>
   <string name="morphe_music_lastfm_token_title">Účet Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Prihlásený ako %s. Klepnite na tlačidlo na správu účtu</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Zadajte svoje údaje Last.fm na prihlásenie</string>
@@ -789,7 +790,7 @@ Prvý stĺpec je slovo, druhý jeho výslovnosť; extra stĺpce a riadky bez tab
   <string name="morphe_music_lyrics_cache_offsets_cleared">Dočasné posuny boli vymazané</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Vymazať %1$s MB (%2$s položiek) všetkých vycacheovaných textov piesní uložených v tomto zariadení?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Automaticky sťahovať texty piesní pri sťahovaní</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukladajte texty piesní samostatne pre stiahnuté skladby a zoznamy skladieb, odstráňte ich pri vymazaní sťahovania a pridajte ich k exportovaným audio súborom</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Ukladať texty piesní samostatne pre stiahnuté skladby a zoznamy skladieb, vrátane existujúcich sťahovaní, odstraňovať ich pri vymazaní sťahovania a pridávať ich k exportovaným audio súborom</string>
   <string name="morphe_music_lyrics_download_notif_title">Texty piesní offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Hľadanie skladieb pre texty piesní offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Ukladanie textov piesní offline (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Kliknite nižšie dvakrát na zaznamenanie segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Zarovnáva sa</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplikovať zarovnanie</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Požiadať o transkripciu QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">K dispozícii žiadne texty piesní</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumentálna skladba</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Zobraziť instrumentál</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Na stránke s textmi zobrazí pri instrumentálnych skladbách nápis \"Instrumentál\" namiesto textu piesne</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribuje sa</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripcia bola zrušená</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Transkribovať možno iba skladby prehrávané z služby YouTube</string>
@@ -1294,7 +1299,8 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
 
 Zapnutie crossfade tieto nastavenia zmení za vás. Aplikácia sa reštartuje po opustení nastavení."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Zapnúť</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Externý poskytovateľ PoToken (PotHelper) sa nepoužíva, keď je zapnutá funkcia \"Spoof video streams\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" bude vypnuté</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastaviť crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Pre Crossfade je potrebný patch „Spoof video streams“. Aplikáciu znova opatchujte s jeho započítaním</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1630,6 +1636,7 @@ Zapnutie crossfade tieto nastavenia zmení za vás. Aplikácia sa reštartuje po
   <string name="morphe_music_ask_music_sync_failed">Nepodarilo sa synchronizovať playlist: %s</string>
   <string name="morphe_music_ask_music_memory">Pamäť</string>
   <string name="morphe_music_ask_music_memory_card_empty">Ťuknite a povedzte Ask Music, čo vás zaujíma</string>
+  <string name="morphe_music_ask_music_memory_card_count">%s uložených chutí • Klepnutím spravujte</string>
   <string name="morphe_music_ask_music_memory_summary">Zhrnutie vášho hudobného vkusu</string>
   <string name="morphe_music_ask_music_memory_summary_none">Pridajte preferencie a ťuknite na Zhrnúť, aby ste si vytvorili zhrnutie vášho hudobného vkusu</string>
   <string name="morphe_music_ask_music_memory_summarize">Zhrnúť</string>

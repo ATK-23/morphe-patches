@@ -584,6 +584,7 @@ Pausar o crossfade para assistir a um videoclipe pode deixar alguns vídeos pret
   <string name="morphe_music_listenbrainz_api_url_summary">Endereço da API do ListenBrainz. Altere isso para usar um servidor compatível com ListenBrainz auto-hospedado, como Maloja ou Koito. Exemplo: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Marcar faixas curtidas</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Marcar automaticamente faixas no Last.fm quando você as curte no YouTube Music (e remover a marcação quando descurtidas)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: As faixas curtidas não podem mais ser marcadas como favoritas por este aplicativo. O scrobbling continua funcionando</string>
   <string name="morphe_music_lastfm_token_title">Conta Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Conectado como %s. Toque para gerenciar a conta</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Insira suas credenciais Last.fm para fazer login</string>
@@ -789,7 +790,7 @@ A primeira coluna é a palavra, a segunda sua leitura; colunas extras e linhas s
   <string name="morphe_music_lyrics_cache_offsets_cleared">Deslocamentos temporários limpos</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Excluir %1$s MB (%2$s itens) de todos os dados de letras em cache armazenados neste dispositivo?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Busca automática de letras ao baixar</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salva as letras separadamente para músicas e playlists baixadas, remove-as quando um download é excluído e as adiciona aos arquivos de áudio exportados</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvar letras separadamente para músicas e playlists baixadas, incluindo downloads existentes, removê-las quando um download for excluído e adicioná-las aos arquivos de áudio exportados</string>
   <string name="morphe_music_lyrics_download_notif_title">Letras offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Buscando músicas para letras offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Salvando letras offline (%1$s/%2$s)...</string>
@@ -1192,6 +1193,10 @@ Toque duas vezes abaixo para gravar um segmento do SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Alinhando</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicar alinhamento</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitar transcrição do QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Nenhuma letra disponível</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Mostrar Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Exibe \"Instrumental\" na página de letras para faixas instrumentais em vez de letras</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcrevendo</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcrição cancelada</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Apenas faixas reproduzidas do YouTube podem ser transcritas</string>
@@ -1289,7 +1294,8 @@ As letras vêm de serviços de terceiros que não estão afiliados, patrocinados
 
 Ativar o crossfade altera essas configurações para você. O aplicativo reinicia quando você sai das configurações."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Ativar</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">O provedor externo PoToken (PotHelper) não é utilizado enquanto \'Mascarar fluxo de vídeo\' estiver ligado</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" será desativado</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurar crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">O Crossfade precisa da modificação \'Spoof video streams\'. Modifique o aplicativo novamente com ele incluído</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

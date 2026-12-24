@@ -20,7 +20,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
-import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
@@ -28,10 +27,10 @@ import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -52,6 +51,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_03_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_12_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -147,28 +147,12 @@ val ambientModePatch = patch(
                             tag = WATCH_PAGE_LIGHT_PREFERENCE_TAG
                         ),
                         ListPreference("morphe_enhanced_ambient_mode_placement"),
-                        NonInteractivePreference(
-                            key = "morphe_enhanced_ambient_mode_strength",
-                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                            selectable = true
-                        ),
-                        NonInteractivePreference(
-                            key = "morphe_enhanced_ambient_mode_blur",
-                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                            selectable = true
-                        ),
-                        NonInteractivePreference(
-                            key = "morphe_enhanced_ambient_mode_smoothing",
-                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                            selectable = true
-                        ),
+                        seekBarPreference("morphe_enhanced_ambient_mode_strength", selectable = true),
+                        seekBarPreference("morphe_enhanced_ambient_mode_blur", selectable = true),
+                        seekBarPreference("morphe_enhanced_ambient_mode_smoothing", selectable = true),
                         SwitchPreference("morphe_enhanced_ambient_mode_readable_text", summary = true),
                         SwitchPreference("morphe_enhanced_ambient_mode_dim_while_scrolling", summary = true),
-                        NonInteractivePreference(
-                            key = "morphe_enhanced_ambient_mode_dim_duration",
-                            tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
-                            selectable = true
-                        ),
+                        seekBarPreference("morphe_enhanced_ambient_mode_dim_duration", selectable = true),
                         ListPreference("morphe_enhanced_ambient_mode_battery_saving")
                     ),
                     noTitleUnsortedPreferenceCategory(
@@ -282,6 +266,15 @@ val ambientModePatch = patch(
         addBrowseViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
+        if (is_21_42_or_greater) {
+            CollapseBehaviorConstructorFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { p3, p4 }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->getTopBarIconColor(II)I
+                    move-result p3
+                """
+            )
+        }
         addSearchResultsPageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setSearchResultsPage(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE})V"
         )
@@ -400,9 +393,9 @@ val ambientModePatch = patch(
         val styleHasBitMask = styleMatches[1].getInstruction<NarrowLiteralInstruction>().narrowLiteral
         val styleField = styleMatches[3].fieldReference
 
-        val configField = CinematicContainerConfigFingerprint.matchSingle()
+        val configField = CinematicContainerConfigFingerprint.match()
             .instructionMatches.last().fieldReference
-        val enabledByDefaultField = CinematicContainerEnabledByDefaultFingerprint.matchSingle()
+        val enabledByDefaultField = CinematicContainerEnabledByDefaultFingerprint.match()
             .instructionMatches[3].fieldReference
 
         val defaultRendererField = rendererClass.fields.first { field ->
@@ -411,7 +404,7 @@ val ambientModePatch = patch(
 
         val stateType = CinematicContainerRendererWithStateFingerprint.method
             .findFieldFromToString("rendererLoadedState=").type
-        val stateMatch = cinematicContainerRendererLoadedStateFingerprint(stateType).matchSingle()
+        val stateMatch = cinematicContainerRendererLoadedStateFingerprint(stateType).match()
         val waitingStateField = stateMatch.instructionMatches[1].fieldReference
         val loadedStateField = stateMatch.instructionMatches[3].fieldReference
 

@@ -584,6 +584,7 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz-API-Adresse. Ändern Sie diese, um einen selbst gehosteten, ListenBrainz-kompatiblen Server zu verwenden, wie zum Beispiel Maloja oder Koito. Beispiel: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Gelikte Titel als Favoriten markieren</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Markiere gelikte Titel automatisch auf Last.fm als Favoriten, wenn du sie auf YouTube Music magst (und entferne die Markierung als Favorit, wenn du sie nicht mehr magst oder ablehnst)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Gelikte Titel können über diese App nicht mehr mit \"Love\" markiert werden. Scrobbling funktioniert weiterhin</string>
   <string name="morphe_music_lastfm_token_title">Last.fm-Konto</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Als %s angemeldet. Tippe, um das Konto zu verwalten</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Gib deine Last.fm-Anmeldedaten ein, um dich anzumelden</string>
@@ -789,7 +790,7 @@ Die erste Spalte ist das Wort, die zweite seine Aussprache; zusätzliche Spalten
   <string name="morphe_music_lyrics_cache_offsets_cleared">Temporäre Offsets gelöscht</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s Elemente) aller im Cache gespeicherten Songtextdaten auf diesem Gerät löschen?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Songtexte beim Download automatisch abrufen</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Songtexte für heruntergeladene Songs und Playlists separat speichern, diese beim Löschen eines Downloads entfernen und zu exportierten Audiodateien hinzufügen</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Songtexte für heruntergeladene Songs und Playlists separat speichern, einschließlich bestehender Downloads, diese entfernen, wenn ein Download gelöscht wird, und sie zu exportierten Audiodateien hinzufügen</string>
   <string name="morphe_music_lyrics_download_notif_title">Offline-Songtexte</string>
   <string name="morphe_music_lyrics_download_notif_finding">Suche nach Songs für Offline-Songtexte...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Speichern von Offline-Songtexten (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Unten zweimal tippen, um ein SponsorBlock-Segment aufzunehmen"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Ausrichten</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Alignment anwenden</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC-Transkription anfordern</string>
+  <string name="morphe_music_lyrics_none_available">Keine Songtexte verfügbar</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Instrumental anzeigen</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Zeigt auf der Songtext-Seite bei instrumentalen Titeln \"Instrumental\" anstelle des Songtexts an</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkribieren</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkription abgebrochen</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Nur Titel, die von YouTube abgespielt werden, können transkribiert werden</string>
@@ -1294,7 +1299,8 @@ Songtexte stammen von Drittanbieterdiensten, die keine Verbindung zu Morphe habe
 
 Das Aktivieren von Crossfade ändert diese Einstellungen für Sie. Die App startet neu, wenn Sie die Einstellungen verlassen."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Einschalten</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Der externe PoToken-Provider (PotHelper) wird nicht verwendet, wenn \"Videostreams vortäuschen\" aktiviert ist</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG Stream-Spoofing\" wird deaktiviert</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nahtlose Wiedergabe einrichten</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade benötigt den Patch \"Videostreams vortäuschen\". Patchen Sie die App erneut inklusive dieses Patches</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

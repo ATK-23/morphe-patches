@@ -31,6 +31,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
+import app.morphe.patches.shared.misc.settings.preference.seekBarPreference
 import app.morphe.patches.shared.misc.videoformat.hookAdaptiveFormat
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
@@ -148,11 +149,7 @@ val miniplayerPatch = patch(
             preferences += TextPreference("morphe_miniplayer_width_dip", inputType = InputType.NUMBER)
         }
         if (!is_21_29_or_greater) {
-            preferences += NonInteractivePreference(
-                key = "morphe_miniplayer_opacity",
-                summaryKey = "morphe_opacity_summary",
-                tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-            )
+            preferences += seekBarPreference("morphe_miniplayer_opacity", summaryKey = "morphe_opacity_summary")
         }
         preferences += PreferenceCategory(
             key = "morphe_miniplayer_dragging_category",
@@ -638,21 +635,37 @@ val miniplayerPatch = patch(
             }
         }
 
-        // After the corner is updated, or snapping uses the corner from before the drag.
-        MiniplayerHorizontalDragAnimationEndFingerprint.let {
-            val insertIndex = it.instructionMatches.first().index + 1
-
-            it.method.addInstructions(
-                insertIndex,
+        if (is_21_42_or_greater) {
+            // All the ways to leave the miniplayer off screen end here, also those of the second controller.
+            MiniplayerOffscreenPlaybackFingerprint.method.addInstructions(
+                0,
                 """
+                    if-eqz p1, :pause_playback_with_horizontal_drag
                     invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
-                    move-result t0
-                    if-eqz t0, :pause_playback_with_horizontal_drag
+                    move-result v0
+                    if-eqz v0, :pause_playback_with_horizontal_drag
                     return-void
                     :pause_playback_with_horizontal_drag
                     nop
                 """
             )
+        } else {
+            // After the corner is updated, or snapping uses the corner from before the drag.
+            MiniplayerHorizontalDragAnimationEndFingerprint.let {
+                val insertIndex = it.instructionMatches.first().index + 1
+
+                it.method.addInstructions(
+                    insertIndex,
+                    """
+                        invoke-static { }, $EXTENSION_CLASS->pausePlaybackWithHorizontalDrag()Z
+                        move-result t0
+                        if-eqz t0, :pause_playback_with_horizontal_drag
+                        return-void
+                        :pause_playback_with_horizontal_drag
+                        nop
+                    """
+                )
+            }
         }
 
         MiniplayerHorizontalRepositionFingerprint.method.apply {

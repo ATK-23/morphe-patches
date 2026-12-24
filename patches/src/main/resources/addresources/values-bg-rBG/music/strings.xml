@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Адрес на ListenBrainz API. Променете го, за да използвате собствен съвместим с ListenBrainz сървър, например Maloja или Koito. Пример: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Харесване на харесаните песни</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Автоматично отбелязване на песни като любими в Last.fm, когато ги харесате в YouTube Music (и премахване, когато харесването бъде премахнато или песента е отхвърлена)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Харесваните песни вече не могат да бъдат отбелязани като \"любими\" от това приложение. Scrobbling все още работи</string>
   <string name="morphe_music_lastfm_token_title">Last.fm акаунт</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Влезли сте като %s. Докоснете, за да управлявате акаунта</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Въведете вашите данни за вход в Last.fm</string>
@@ -789,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Временните отмествания бяха изчистени</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Изтриване на %1$s MB (%2$s елемента) от всички кеширани данни за текстове, съхранени на това устройство?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Автоматично извличане на текстове при сваляне</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Запазвайте текстовете отделно за изтеглените песни и плейлисти, премахвайте ги при изтриване на изтегленото съдържание и ги добавяйте към експортираните аудио файлове</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Запазвайте текстовете отделно за изтеглените песни и плейлисти, включително и за съществуващите изтегляния, премахвайте ги при изтриване на изтеглянето и ги добавяйте към експортираните аудио файлове</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлайн текстове</string>
   <string name="morphe_music_lyrics_download_notif_finding">Търсене на песни за офлайн текстове...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Запазване на офлайн текстове (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Синхронизиране</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Приложи синхронизиране</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Заявка за транскрипция от QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Няма налични текстове</string>
+  <string name="morphe_music_lyrics_instrumental">Инструментална</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Показване на инструментал</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Показва \"Инструментал\" на страницата с текст за инструменталните песни вместо текста</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрибиране</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Транскрипцията е прекратена</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Само песни, пуснати от YouTube, могат да бъдат транскрибирани</string>
@@ -1294,7 +1299,8 @@ Second \"item\" text"</string>
 
 Активирането на преливането променя тези настройки за вас. Приложението се рестартира, когато напуснете настройките."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Включване</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Външният доставчик на PoToken (PotHelper) не се използва, докато опцията \"Spoof video streams\" е включена</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ще бъде изключено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка на преливане</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">За Crossfade е необходимият пач \"Spoof video streams\". Пачнете приложението отново, като го включите</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

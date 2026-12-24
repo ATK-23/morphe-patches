@@ -584,6 +584,7 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_listenbrainz_api_url_summary">Adresa API ListenBrainz. Modificați aceasta pentru a utiliza un server compatibil cu ListenBrainz găzduit personal, cum ar fi Maloja sau Koito. Exemplu: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Iubește piesele apreciate</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Iubește automat piesele de pe Last.fm atunci când le apreciezi pe YouTube Music (și încetează să mai iubești piesele când nu îți mai plac sau dislike-uiești)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Piesele preferate nu mai pot fi marcate cu \"loved\" din această aplicație. Scrobbling-ul funcționează în continuare</string>
   <string name="morphe_music_lastfm_token_title">Cont Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Conectat ca %s. Atingeți pentru a gestiona contul</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Introduceți datele de autentificare Last.fm pentru a vă conecta</string>
@@ -789,7 +790,7 @@ Prima coloană este cuvântul, a doua citirea sa; coloanele suplimentare și lin
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset-urile temporare au fost șterse</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Șterge %1$s MB (%2$s elemente) din toate datele de versuri cache păstrate pe acest dispozitiv?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Preluare automată a versurilor la descărcare</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvează versurile separat pentru melodiile și playlisturile descărcate, elimină-le când o descărcare este ștearsă și adaugă-le la fișierele audio exportate</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Salvează versurile separat pentru melodiile și playlisturile descărcate, inclusiv descărcările existente, elimină-le când o descărcare este ștearsă și adaugă-le la fișierele audio exportate</string>
   <string name="morphe_music_lyrics_download_notif_title">Versuri offline</string>
   <string name="morphe_music_lyrics_download_notif_finding">Se caută cântece pentru versuri offline...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Se salvează versurile offline (%1$s/%2$s)...</string>
@@ -1192,6 +1193,10 @@ Apasă de două ori mai jos pentru a înregistra un segment SponsorBlock"</strin
   <string name="morphe_music_lyrics_transcribe_aligning">Aliniere</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Aplicare aliniere</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Solicitare transcriere QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Nu sunt disponibile versuri</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Afișare Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Afișează \"Instrumental\" pe pagina de versuri pentru piesele instrumentale în locul versurilor</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcriere</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcriere anulată</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Doar piesele redate de pe YouTube pot fi transcrise</string>
@@ -1289,7 +1294,8 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
 
 Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni când părăsești setările."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activare</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Providerul extern de PoToken (PotHelper) nu este utilizat în timp ce \"Spoof video streams\" este activ</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" va fi dezactivat</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurare crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade necesită patch-ul \"Spoof video streams\". Patchuieți aplicația din nou cu acesta inclus</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

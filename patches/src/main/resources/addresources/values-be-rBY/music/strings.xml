@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">Адрас ListenBrainz API. Змяніце яго, каб выкарыстоўваць уласны сумяшчальны з ListenBrainz сервер, такі як Maloja або Koito. Прыклад: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Дадаваць лайкнутыя трэкі ў \"Любімае\"</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Аўтаматычна дадаваць трэкі ў \"Любімае\" на Last.fm, калі вы ставіце ім лайк у YouTube Music (і выдаляць з \"Любімага\", калі лайк прыбраны або пастаўлены дызлайк)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Падабаючыся трэкі больш немагчыма адзначаць як \"Любімыя\" праз гэтую праграму. Скраблінг працягвае працаваць</string>
   <string name="morphe_music_lastfm_token_title">Уліковы запіс Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Увайшли як %s. Націсніце, каб кіраваць уліковым запісам</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Увядзіце свае даныя Last.fm, каб увайсці</string>
@@ -789,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Часовыя зсувы ачышчаны</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Выдаліць %1$s МБ (%2$s элементаў) усіх закэшаваных даных тэкстаў, якія захоўваюцца на гэтай прыладзе?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Аўтаматычна атрымліваць тэксты пры спампоўванні</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Захоўваць тэксты асобна для спампоўных песень і плэйлістаў, выдаляць іх пры выдаленні спампоўкі і дадаваць іх да экспартаваных аўдыяфайлаў</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Захоўваць тэксты асобна для спампоўных песень і плейлістаў, уключаючы існуючыя спампоўкі, выдаляць іх пры выдаленні спампоўкі і дадаваць іх да экспартаваных аўдыяфайлаў</string>
   <string name="morphe_music_lyrics_download_notif_title">Тэксты ў аўтаномным рэжыме thanked</string>
   <string name="morphe_music_lyrics_download_notif_finding">Пошук песень для тэкстаў у аўтаномным рэжыме...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Захаванне тэкстаў у аўтаномным рэжыме (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Выраўнянне</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Прымяніць выраўнянне</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Запытаць транскрыпцыю QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Тэксты недаступныя</string>
+  <string name="morphe_music_lyrics_instrumental">Інструментальная</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Паказваць \"Інструментал\"</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Паказвае \"Інструментал\" на старонцы з тэкстам для інструментальных трэкаў замест тэксту песні</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрыбацыя</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Транскрыбацыя скасавана</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Транскрыбаваць можна толькі трэкі, якія прайграваюць з YouTube</string>
@@ -1294,7 +1299,8 @@ Second \"item\" text"</string>
 
 Уключэнне кросфейду змяніць гэтыя налады за вас. Праграма перазапусціцца пасля выхаду з налад."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Уключыць</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Знешні пастаўшчык PoToken (PotHelper) не выкарыстоўваецца, калі ўключана \"Імітацыя відэапатокаў\"</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" будзе выключана</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Налада кросфейду</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Для кросфейду патчы \'Spoof video streams\'. Патчы праграму паўторна, уключыўшы яго</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

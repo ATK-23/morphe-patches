@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API адреса. Промените ово đây да бисте користили сопствени ListenBrainz-компатибилни сервер, као што су Maloja или Koito. Пример: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Воли омиљене нумере</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Аутоматски означава нумере као омиљене на Last.fm када вам се свиђају на YouTube Music (и уклања ознаку када се лајк уклони или нумера добије несвиђање)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Омиљене нуте више не могу бити означене као „loved“ из ове апликације. Скроблинг и даље ради</string>
   <string name="morphe_music_lastfm_token_title">Last.fm налог</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Пријављени као %s. Додирните да бисте управљали налогом</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Унесите своје Last.fm акредитиве да бисте се пријавили</string>
@@ -789,7 +790,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Привремени офсети су очишћени</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Обрисати %1$s MB (%2$s ставки) свих кешираних података о текстовима песма са овог уређаја?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Аутоматско преузимање текстова при преузимању</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Чувај текстове посебно за преузмете песне и плејлисте, уклони их када се преуззимање обрише и додај их у извезене аудио датотеке</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Сачувај тек посебно за преузмете песне и плейлисте, укључујући постојеће преуззимања, уклони их када се преуззимање обрише и додај их у извезине аудио датотека</string>
   <string name="morphe_music_lyrics_download_notif_title">Офлајн текстови песама</string>
   <string name="morphe_music_lyrics_download_notif_finding">Тражење песама за офлајн текстове...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Чување офлајн текстова (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Поравнавање</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Примени поравнање</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Захтев за QuickLRC транскрипцију</string>
+  <string name="morphe_music_lyrics_none_available">Текст није доступан</string>
+  <string name="morphe_music_lyrics_instrumental">Инструментална</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Прикажи инструментал</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Приказује \"Инструментал\" на страници са текстом за инструменталне траке уместо текста</string>
   <string name="morphe_music_lyrics_transcribe_working">Транскрипција у току</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Транскрипција је отказана</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Само нумере које су пуштене са YouTube-а могу се транскрибовати</string>
@@ -1294,7 +1299,8 @@ Second \"item\" text"</string>
 
 Укључивање crossfade-а ће изменити ова these подешавања за вас. Апликација ће се поново покренути када напустите подешавања."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Укључи</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Екстерни PoToken провајдер (PotHelper) се не користи док је опција \'Spoof video streams\' укључена</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG stream spoofing\" ће бити искључено</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Подесите crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade захтева \'Spoof video streams\' пач. Поново пачирујте апликацију са укљученим пачем</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
@@ -1693,6 +1699,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_ask_music_similar_vibe">✦ Сличан вајб</string>
   <string name="morphe_music_ask_music_similar_vibe_message">Направи плејлисту која одговара значењу и емоцијама текста песме %s</string>
   <string name="morphe_music_ask_music_youtube_music">YouTube Music</string>
+  <string name="morphe_music_ask_music_playlist_songs">Плејлиста • %s песама</string>
   <string name="morphe_music_ask_music_play">▶ Пусти</string>
   <string name="morphe_music_ask_music_play_playlist">▶ Пусти плејлисту</string>
   <string name="morphe_music_ask_music_playing">Тражење песама на YouTube Music</string>

@@ -584,6 +584,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API ünvanı. Maloja və ya Koito kimi öz tərəfinizdən host olunan ListenBrainz-uyğun serverdən istifadə etmək üçün bunu dəyişin. Nümunə: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Bəyənilən trekləri ürəklə</string>
   <string name="morphe_music_lastfm_love_on_like_summary">YouTube Music-də onları bəyəndiyiniz zaman Last.fm-də avtomatik olaraq trekləri ürəklə (və bəyənməni geri götürdükdə və ya bəyənilmədikdə ürəyi sil)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm: Bəyənilən treklər artıq bu tətbiq vasitəsilə bəyənilə bilməz. Skrobbling hələ də işləyir</string>
   <string name="morphe_music_lastfm_token_title">Last.fm Hesabı</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">%s olaraq daxil oldun. Hesabı idarə etmək üçün toxun</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Daxil olmaq üçün Last.fm etimadnamənizi qeyd edin</string>
@@ -789,7 +790,7 @@ Birinci sütun söz, ikincisi isə onun oxunuşudur; əlavə sütunlar və səhi
   <string name="morphe_music_lyrics_cache_offsets_cleared">Müvəqqəti sürüşmələr təmizləndi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Bu cihazda saxlanılan bütün keşlənmiş söz məlumatlarından %1$s MB (%2$s element) silinsin?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Yükləmə zamanı sözləri avtomatik əldə et</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yüklənmiş mahnılar və pleylistlər üçün mahnı sözlərini ayrıca saxla, yükləmə silindikdə onları da sil və ixrac edilmiş audio fayllara əlavə et</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Yüklənmiş mahnılar və pleylistlər üçün mahnı sözlərini ayrıca saxla, mövcud yükləmələr daxil olmaqla, yükləmə silindikdə onları da sil və ixrac edilmiş audio fayllara əlavə et</string>
   <string name="morphe_music_lyrics_download_notif_title">Oflayn mahnı sözləri</string>
   <string name="morphe_music_lyrics_download_notif_finding">Oflayn mahnı sözləri üçün mahnılar axtarılır...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Oflayn mahnı sözləri yadda saxlanılır (%1$s/%2$s)...</string>
@@ -1196,6 +1197,10 @@ Hər iki limitə tətbiq olunur. 1.75-də dörd tam enli simvol 7 kimi sayılır
   <string name="morphe_music_lyrics_transcribe_aligning">Uyğunlaşdırılır</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Uyğunlaşdırmanı tətbiq et</string>
   <string name="morphe_music_lyrics_transcribe_prompt">QuickLRC transkripsiyasını tələb et</string>
+  <string name="morphe_music_lyrics_none_available">Mahnı sözləri mövcud deyil</string>
+  <string name="morphe_music_lyrics_instrumental">İnstrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">İnstrumentalı göstər</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">İnstrumental treklər üçün sözlər səhifəsində sözlər əvəzinə \"İnstrumental\" göstərir</string>
   <string name="morphe_music_lyrics_transcribe_working">Transkripsiya edilir</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transkripsiya ləğv edildi</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Yalnız YouTube-dan oynadılan treklər transkripsiya edilə bilər</string>
@@ -1293,7 +1298,8 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
 
 ​Çarpaz soldurma açmaq bu tənzimləmələri sizin üçün dəyişdirir. Tənzimləmələrdən çıxdıqda tətbiq yenidən başladılır."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Aktivləşdir</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">\'Video yayımlarını saxtalaşdır\' aktiv olduqda xarici PoToken provayderi (PotHelper) istifadə edilmir</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"Morphe MicroG axın saxtakarlığı\" söndürüləcək</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Çarpaz soldurmanı tənzimlə</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Çarpaz soldurma \'Spoof video streams\' yamağı tələb edir. Tətbiqi bu daxil olmaqla təkrar yamaqla</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->

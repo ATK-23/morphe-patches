@@ -584,6 +584,7 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_listenbrainz_api_url_summary">Adresse de l\'API ListenBrainz. Changez cela pour utiliser un serveur auto-hébergé compatible avec ListenBrainz, tel que Maloja ou Koito. Exemple : https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Aimer les morceaux aimés</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Aimer automatiquement les morceaux sur Last.fm lorsque vous les aimez sur YouTube Music (et retirer le “j\'aime” lorsqu\'ils ne sont plus aimés ou qu\'ils sont marqués comme non aimés)</string>
+  <string name="morphe_music_lastfm_love_unavailable_toast">Last.fm : Les morceaux aimés ne peuvent plus être marqués comme favoris depuis cette application. Le scrobbling fonctionne toujours</string>
   <string name="morphe_music_lastfm_token_title">Compte Last.fm</string>
   <string name="morphe_music_lastfm_token_summary_logged_in">Connecté en tant que %s. Appuyez pour gérer le compte</string>
   <string name="morphe_music_lastfm_token_dialog_instruction">Entrez vos identifiants Last.fm pour vous connecter</string>
@@ -789,7 +790,7 @@ La première colonne correspond au mot, la deuxième à sa lecture ; les colonne
   <string name="morphe_music_lyrics_cache_offsets_cleared">Décalages temporaires effacés</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Supprimer %1$s Mo (%2$s éléments) de toutes les données de paroles mises en cache conservées sur cet appareil ?</string>
   <string name="morphe_music_lyrics_auto_fetch_downloads_title">Récupérer automatiquement les paroles lors du téléchargement</string>
-  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Enregistrer les paroles séparément pour les chansons et playlists téléchargées, les supprimer lorsqu\'un téléchargement est supprimé, et les ajouter aux fichiers audio exportés</string>
+  <string name="morphe_music_lyrics_auto_fetch_downloads_summary">Enregistrer les paroles séparément pour les chansons et playlists téléchargées, y compris les téléchargements existants, les supprimer lorsqu\'un téléchargement est supprimé, et les ajouter aux fichiers audio exportés</string>
   <string name="morphe_music_lyrics_download_notif_title">Paroles hors ligne</string>
   <string name="morphe_music_lyrics_download_notif_finding">Recherche de chansons pour les paroles hors ligne...</string>
   <string name="morphe_music_lyrics_download_notif_progress">Enregistrement des paroles hors ligne (%1$s/%2$s)...</string>
@@ -1197,6 +1198,10 @@ Appuyez deux fois en dessous pour enregistrer un segment SponsorBlock"</string>
   <string name="morphe_music_lyrics_transcribe_aligning">Synchronisation</string>
   <string name="morphe_music_lyrics_transcribe_apply_align">Appliquer la synchronisation</string>
   <string name="morphe_music_lyrics_transcribe_prompt">Demander la transcription QuickLRC</string>
+  <string name="morphe_music_lyrics_none_available">Aucune parole disponible</string>
+  <string name="morphe_music_lyrics_instrumental">Instrumental</string>
+  <string name="morphe_music_lyrics_show_instrumental_title">Afficher \'Instrumental\'</string>
+  <string name="morphe_music_lyrics_show_instrumental_summary">Affiche \"Instrumental\" sur la page des paroles pour les morceaux instrumentaux au lieu des paroles</string>
   <string name="morphe_music_lyrics_transcribe_working">Transcription</string>
   <string name="morphe_music_lyrics_transcribe_cancelled">Transcription annulée</string>
   <string name="morphe_music_lyrics_transcribe_local_unsupported">Seuls les morceaux lus depuis YouTube peuvent être transcrits</string>
@@ -1294,7 +1299,8 @@ Les paroles proviennent de services tiers qui ne sont ni affiliés, ni sponsoris
 
 L'activation du fondu enchaîné modifie ces paramètres pour vous. L'application redémarre lorsque vous quitterez les paramètres."</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">Activer</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">Le fournisseur externe de PoToken (PotHelper) n\'est pas utilisé lorsque \'Falsifier les flux vidéo\' est activé</string>
+  <!-- 'Morphe MicroG stream spoofing' must use the same translation as morphe_microg_stream_spoofing_title -->
+  <string name="morphe_music_crossfade_setup_dialog_microg">\"L\'usurpation de flux Morphe MicroG\" sera désactivée</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurer le fondu enchaîné</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Le fondu enchaîné nécessite le patch \'Spoof video streams\'. Patchez à nouveau l\'application en l\'incluant</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
