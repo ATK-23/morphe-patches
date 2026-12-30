@@ -72,12 +72,14 @@ import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
 import app.morphe.extension.youtube.patches.AmbientModePatch.DisableAmbientMode;
 import app.morphe.extension.youtube.patches.AutoplayRule;
 import app.morphe.extension.youtube.patches.BackgroundPlaybackPatch.AutoPauseOnLockMode;
+import app.morphe.extension.youtube.patches.ButtonShape;
 import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CommunityShelfPostsPatch.PostTextMode;
+import app.morphe.extension.youtube.patches.ControlShape;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
 import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.HdrVideo;
@@ -125,6 +127,7 @@ import app.morphe.extension.youtube.patches.PlaybackBufferPatch.PlaybackBufferSi
 import app.morphe.extension.youtube.patches.PlaybackInFeedsPatch;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.VideoActionBarLayout;
 import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch.DownloadActionButtonAvailability;
+import app.morphe.extension.youtube.patches.SubscriberCountPosition;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
@@ -153,6 +156,7 @@ import app.morphe.extension.youtube.patches.ghostplay.GhostExternalLinks;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.keyboard.KeyboardShortcutsPatch.SeekLength;
 import app.morphe.extension.youtube.patches.returnyoutubeusername.ReturnYouTubeUsernamePatch;
+import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SoftwareAv1Availability;
 import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SpoofClientAv1Availability;
 import app.morphe.extension.youtube.patches.theme.ThemePatch.RiveSplashScreenDurationAvailability;
 import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.MyMemoryServiceAvailability;
@@ -452,6 +456,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<StartPage> CHANGE_START_PAGE = new EnumSetting<>("morphe_change_start_page", StartPage.DEFAULT, true);
     public static final EnumSetting<HideStatusBarMode> HIDE_STATUS_BAR_MODE = new EnumSetting<>("morphe_hide_status_bar_mode", HideStatusBarMode.NEVER, true);
     public static final BooleanSetting HIDE_STATUS_BAR_AVOID_CUTOUT = new BooleanSetting("morphe_hide_status_bar_avoid_cutout", FALSE, true, parentNot(HIDE_STATUS_BAR_MODE, HideStatusBarMode.NEVER));
+    public static final BooleanSetting REFRESH_INDICATOR_GLASS = new BooleanSetting("morphe_refresh_indicator_glass", FALSE, true, new GlassMenusAvailability());
     public static final BooleanSetting TOP_BAR_GLASS = new BooleanSetting("morphe_top_bar_glass", TRUE, true, new GlassMenusAvailability());
     public static final IntegerSetting TOP_BAR_GLASS_OPACITY = new IntegerSetting("morphe_top_bar_glass_opacity", 30, true, parentsAll(parent(TOP_BAR_GLASS), new GlassMenusAvailability()));
     // Liquid glass ends with an edge.
@@ -603,6 +608,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.TV_SABR, true, parent(SPOOF_VIDEO_STREAMS));
     public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", FALSE, true,
             "morphe_spoof_video_streams_av1_user_dialog_message", new SpoofClientAv1Availability());
+    public static final BooleanSetting ALLOW_SOFTWARE_AV1_DECODING = new BooleanSetting("morphe_allow_software_av1_decoding", FALSE, true,
+            "morphe_allow_software_av1_decoding_user_dialog_message", new SoftwareAv1Availability());
 
     // Player
     public static final BooleanSetting DISABLE_CHAPTER_SKIP_DOUBLE_TAP = new BooleanSetting("morphe_disable_chapter_skip_double_tap", FALSE);
@@ -668,6 +675,26 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_ASK_BUTTON = new BooleanSetting("morphe_hide_ask_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CHANNEL_PROFILE_BUTTON = new BooleanSetting("morphe_hide_channel_profile_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON = new BooleanSetting("morphe_hide_channel_profile_subscribe_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
+    public static final BooleanSetting CUSTOMIZE_PORTRAIT_BUTTONS = new BooleanSetting("morphe_customize_portrait_buttons", FALSE, true, parentNot(HIDE_ACTION_BAR));
+    public static final BooleanSetting SHOW_ACTION_BAR_SUBSCRIBERS = new BooleanSetting("morphe_show_action_bar_subscribers", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final BooleanSetting PORTRAIT_SUBSCRIBERS_SUFFIX = new BooleanSetting("morphe_portrait_subscribers_suffix", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(SHOW_ACTION_BAR_SUBSCRIBERS)));
+    public static final BooleanSetting PORTRAIT_SINGLE_ROW = new BooleanSetting("morphe_portrait_single_row", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting COMPACT_PORTRAIT_SINGLE_ROW = new BooleanSetting("morphe_compact_portrait_single_row", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(PORTRAIT_SINGLE_ROW)));
+    public static final EnumSetting<SubscriberCountPosition> PORTRAIT_SUBSCRIBER_COUNT_POSITION = new EnumSetting<>("morphe_portrait_subscriber_count_position",
+            SubscriberCountPosition.UNDER_SUBSCRIBE, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(SHOW_ACTION_BAR_SUBSCRIBERS), parentNot(PORTRAIT_SINGLE_ROW)));
+    public static final EnumSetting<ControlShape> PORTRAIT_RATING_SHAPE = new EnumSetting<>("morphe_portrait_rating_shape",
+            ControlShape.ORIGINAL, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting COMPACT_PORTRAIT_BELL = new BooleanSetting("morphe_compact_portrait_bell", FALSE, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final EnumSetting<ControlShape> PORTRAIT_SUBSCRIBE_SHAPE = new EnumSetting<>("morphe_portrait_subscribe_shape",
+            ControlShape.ORIGINAL, true, parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parentNot(HIDE_CHANNEL_PROFILE_BUTTON), parentNot(HIDE_CHANNEL_PROFILE_SUBSCRIBE_BUTTON), parentNot(HIDE_CHANNEL_BAR)));
+    public static final BooleanSetting COMPACT_ACTION_BUTTON_SPACING = new BooleanSetting("morphe_compact_action_button_spacing", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final BooleanSetting HIDE_ACTION_BUTTON_LABELS = new BooleanSetting("morphe_hide_action_button_labels", FALSE, true, parent(CUSTOMIZE_PORTRAIT_BUTTONS));
+    public static final EnumSetting<ButtonShape> PORTRAIT_BUTTON_SHAPE = new EnumSetting<>("morphe_portrait_button_shape", ButtonShape.ORIGINAL, true,
+            parentsAll(parent(CUSTOMIZE_PORTRAIT_BUTTONS), parent(HIDE_ACTION_BUTTON_LABELS)));
     public static final BooleanSetting HIDE_CLIP_BUTTON = new BooleanSetting("morphe_hide_clip_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_COMMENTS_BUTTON = new BooleanSetting("morphe_hide_comments_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
     public static final BooleanSetting HIDE_CONNECT_BUTTON = new BooleanSetting("morphe_hide_connect_button", FALSE, true, parentNot(HIDE_ACTION_BAR));
@@ -860,6 +887,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_COMMENTS_TRANSLATE_BUTTON = new BooleanSetting("morphe_hide_comments_translate_button", FALSE);
     public static final BooleanSetting HIDE_COMMENTS_VISIT_THE_COMMUNITY_SECTION = new BooleanSetting("morphe_hide_comments_visit_the_community_section", FALSE);
     public static final BooleanSetting SANITIZE_COMMENTS_HIGHLIGHTED_SEARCH_LINKS = new BooleanSetting("morphe_sanitize_comments_highlighted_search_links", FALSE, true);
+    public static final BooleanSetting SHOW_COMMENTS_MENU_REPLY = new BooleanSetting("morphe_show_comments_menu_reply", TRUE);
 
     // Disable fullscreen gestures (Player)
     public static final BooleanSetting DISABLE_FULLSCREEN_PULLED_UP_GESTURE = new BooleanSetting("morphe_disable_fullscreen_pulled_up_gesture", FALSE);
@@ -939,6 +967,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting MINIPLAYER_SWIPE_UP_EXPAND = new BooleanSetting("morphe_miniplayer_swipe_up_expand", FALSE, true, new MiniplayerMinimalBarAvailability());
     public static final BooleanSetting MINIPLAYER_DOCKED = new BooleanSetting("morphe_miniplayer_docked", FALSE, true, new MiniplayerMinimalBarAvailability());
     public static final BooleanSetting MINIPLAYER_GLASS = new BooleanSetting("morphe_miniplayer_glass", TRUE, true, new MiniplayerGlassAvailability());
+    public static final BooleanSetting MINIPLAYER_TAB_GLASS = new BooleanSetting("morphe_miniplayer_tab_glass", FALSE, true, new GlassMenusAvailability());
     public static final BooleanSetting MINIPLAYER_HIDE_OVERLAY_BUTTONS = new BooleanSetting("morphe_miniplayer_hide_overlay_buttons", FALSE, true, new MiniplayerHideOverlayButtonsAvailability());
     public static final IntegerSetting MINIPLAYER_WIDTH_DIP = new IntegerSetting("morphe_miniplayer_width_dip", 192, true, new MiniplayerAnyModernAvailability());
     public static final IntegerSetting MINIPLAYER_OPACITY = new IntegerSetting("morphe_miniplayer_opacity", 100, true, new MiniplayerOverlayOpacityAvailability());

@@ -300,6 +300,8 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String MEMBERS_ONLY_PLAYLIST_BROWSE_ID_PREFIX = "VLUUMO";
 
+    private static final String NOTIFICATIONS_MENU_PATH = "subscribe_menu_notifications.e";
+
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
 
     private static final String FIRST_CONTAINER_PATH = "|CellType|ContainerType|";
@@ -644,6 +646,7 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup membersOnlyVideo;
     private final StringFilterGroup notificationsMenuHeader;
     private final ByteArrayFilterGroup notificationsMenuHeaderBuffer;
+    private final ByteArrayFilterGroup notificationsMenuRowBuffer;
     private final StringFilterGroup notifyMe;
     private final StringFilterGroup playables;
     private final StringFilterGroup searchFriction;
@@ -1015,6 +1018,12 @@ public final class LayoutComponentsFilter extends Filter {
                 "/youtube/answer/" // https://support.google.com/youtube/answer/
         );
 
+        // Name of the element of a row or a divider, which the containers of the rows have in their buffer.
+        notificationsMenuRowBuffer = new ByteArrayFilterGroup(
+                null,
+                ".e"
+        );
+
         notifyMe = new StringFilterGroup(
                 Settings.HIDE_NOTIFY_ME_BUTTON,
                 "set_reminder_button"
@@ -1333,7 +1342,7 @@ public final class LayoutComponentsFilter extends Filter {
      *
      * @return If the path is the root of a feed item: {@code identifier|hash|CellType|}.
      */
-    static boolean isLockupRoot(CharSequence path) {
+    private static boolean isLockupRoot(CharSequence path) {
         return Utils.endsWith(path, "|CellType|");
     }
 
@@ -1494,7 +1503,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPosts) {
-            if (isCommunityPostHidden(contextInterface)) {
+            final boolean hidden = isCommunityPostHidden(contextInterface);
+            if (RenderNextElementsPatch.isRenderNextContext(contextInterface)
+                    || HorizontalShelvesFilter.isShelfRoot(path)) {
+                Logger.printDebug(() -> "Community post: " + identifier + " hidden: " + hidden
+                        + " screen: " + WatchedVideoFilter.getCurrentPage(contextInterface)
+                        + " page: " + browseId
+                        + " home context: " + contextInterface.isHomeFeedOrRelatedVideo());
+            }
+            if (hidden) {
                 return true;
             }
             return RenderNextElementsPatch.isRenderNextContext(contextInterface)
@@ -1641,8 +1658,13 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == notificationsMenuHeader) {
-            return Utils.startsWith(path, "subscribe_menu_notifications.e")
-                    && notificationsMenuHeaderBuffer.check(buffer).isFiltered();
+            if (!Utils.startsWith(path, NOTIFICATIONS_MENU_PATH)) return false;
+
+            // If the notifications of the app are off in the device settings, the menu has another header without
+            // the link to the support page. Only the header has no element inside, unlike the rows.
+            return notificationsMenuHeaderBuffer.check(buffer).isFiltered()
+                    || (Utils.indexOf(path, ".e", NOTIFICATIONS_MENU_PATH.length()) < 0
+                    && !notificationsMenuRowBuffer.check(buffer).isFiltered());
         }
 
         if (matchedGroup == playables) {
@@ -1747,6 +1769,7 @@ public final class LayoutComponentsFilter extends Filter {
      * The search feed is not a browse page.
      */
     public static void clearBrowseId() {
+        Logger.printDebug(() -> "Page shown: search results");
         browseId = "";
         UnwatchedVideosButton.refresh();
     }
@@ -3500,6 +3523,8 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void setBrowseId(@Nullable String id) {
         browseId = id == null ? "" : id;
+        // The elements logged after this are of this page.
+        Logger.printDebug(() -> "Page shown: " + browseId);
         UnwatchedVideosButton.refresh();
     }
 
