@@ -618,18 +618,6 @@ final class AmbientLightMath {
                     float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
                     float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
                     float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
-                    if (darkPage) {
-                        final float luma = 0.2126f * saturatedRed + 0.7152f * saturatedGreen + 0.0722f * saturatedBlue;
-                        if (luma > HIGHLIGHT_KNEE) {
-                            final float excess = luma - HIGHLIGHT_KNEE;
-                            final float compressed = HIGHLIGHT_KNEE
-                                    + HIGHLIGHT_HEADROOM * excess / (excess + HIGHLIGHT_HEADROOM);
-                            final float scale = compressed / luma;
-                            saturatedRed *= scale;
-                            saturatedGreen *= scale;
-                            saturatedBlue *= scale;
-                        }
-                    }
                     if (same) {
                         sameRowColors[x * 3] = saturatedRed;
                         sameRowColors[x * 3 + 1] = saturatedGreen;
@@ -659,18 +647,6 @@ final class AmbientLightMath {
                 float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
                 float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
                 float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
-                if (darkPage) {
-                    final float luma = 0.2126f * saturatedRed + 0.7152f * saturatedGreen + 0.0722f * saturatedBlue;
-                    if (luma > HIGHLIGHT_KNEE) {
-                        final float excess = luma - HIGHLIGHT_KNEE;
-                        final float compressed = HIGHLIGHT_KNEE
-                                + HIGHLIGHT_HEADROOM * excess / (excess + HIGHLIGHT_HEADROOM);
-                        final float scale = compressed / luma;
-                        saturatedRed *= scale;
-                        saturatedGreen *= scale;
-                        saturatedBlue *= scale;
-                    }
-                }
                 light[index] = saturatedRed + (redPage - saturatedRed) * pageWeight;
                 light[index + 1] = saturatedGreen + (greenPage - saturatedGreen) * pageWeight;
                 light[index + 2] = saturatedBlue + (bluePage - saturatedBlue) * pageWeight;
