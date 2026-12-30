@@ -2132,12 +2132,15 @@ public final class AmbientLightController {
         return text * AmbientLightMath.coverAtStrength(cover, rest) * shown / rest;
     }
 
-    /**
+        /**
      * Worker thread. Chooses the cover for the light of this capture.
      *
      * @return If the cover changed.
      */
     private static boolean chooseCover(Layout current, int width, int height) {
+        wantedCover = 0f;
+        cover = 0f;
+        if (true) return false;
         // A panel over the page, such as the comments, is there to be read.
         coverPanel = SeeThroughPage.hasPanel();
         int[] panel = current.panel();
