@@ -189,7 +189,9 @@ Requires logging in with your Discord account"</string>
     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
     <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
     <string name="morphe_download_audio_language_summary_default">Downloads save the default audio track of the video</string>
+    <string name="morphe_download_audio_language_summary_original">Downloads save the original audio track of the video instead of a dubbed version</string>
     <string name="morphe_download_audio_language_entry_default">Default audio track</string>
+    <string name="morphe_download_audio_language_entry_original">Original language</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
     <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Advanced settings</string>
     <string name="morphe_export_video_download_load_failed">Could not load the video formats</string>
@@ -876,6 +878,8 @@ To access Settings, enable the Settings button via:
     <string name="morphe_hide_navigation_bar_user_dialog_message">"This completely hides the navigation bar, including the \'You\' tab.
 
 To access Settings, enable the Settings button via Navigation → Toolbar → Show Settings button"</string>
+    <!-- 'Messages' should be translated using the same localized wording YouTube displays for the tab. -->
+    <string name="morphe_hide_messages_button_title">Hide Messages button</string>
     <string name="morphe_hide_navigation_new_content_dot_title">Hide new content dot</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_hide_notifications_button_title">Hide Notifications button</string>
@@ -929,10 +933,10 @@ To access Settings, enable the Settings button via:
     <string name="morphe_you_button_account_switcher_title">Account switcher shortcut</string>
     <!-- 'You' should be translated using the same localized wording YouTube displays for the navigation button. -->
     <string name="morphe_you_button_account_switcher_summary">Long press the \'You\' button to open the account switcher</string>
-    <string name="morphe_you_tab_icon_title">\'You\' tab icon</string>
+    <string name="morphe_you_tab_icon_title">You button icon</string>
     <string name="morphe_you_tab_icon_entry_account_picture">Account picture</string>
     <string name="morphe_you_tab_icon_entry_generic">Generic account icon</string>
-    <string name="morphe_you_tab_icon_entry_library">Video library icon, and the tab is called Library</string>
+    <string name="morphe_you_tab_icon_entry_library">Video library icon, and the button is called Library</string>
 
     <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
     <string name="morphe_overlay_buttons_screen_title">Overlay buttons</string>

@@ -135,6 +135,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.HOME, Settings.HIDE_HOME_BUTTON.get());
             put(NavigationBar.NavigationButton.CREATE, Settings.HIDE_CREATE_BUTTON.get());
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.MESSAGES, Settings.HIDE_MESSAGES_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get() || MOVE_YOU_BUTTON_TO_TOOLBAR);
@@ -304,6 +305,10 @@ public final class NavigationBarPatch {
 
         if (HIDE_ACCOUNT_PICTURE && button == NavigationBar.NavigationButton.LIBRARY) {
             hideAccountPicture(tabView);
+        }
+
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && button == NavigationBar.NavigationButton.LIBRARY) {
+            YouToolbarButtonIcon.setYouTab(tabView);
         }
 
         if (button == NavigationBar.NavigationButton.NOTIFICATIONS) {
@@ -3028,12 +3033,14 @@ public final class NavigationBarPatch {
      * Injection point.
      */
     public static void setToolbarSettingsOnClickListener(String enumName, View parentView, ImageView imageView) {
-        if (MOVE_YOU_BUTTON_TO_TOOLBAR && YOU_BUTTON_ACCOUNT_SWITCHER && imageView != null
-                && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
-            Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
-                openAccountSwitcher(button);
-                return true;
-            }));
+        if (MOVE_YOU_BUTTON_TO_TOOLBAR && imageView != null && YTIconType.ACCOUNT_CIRCLE.name().equals(enumName)) {
+            YouToolbarButtonIcon.setIcon(imageView);
+            if (YOU_BUTTON_ACCOUNT_SWITCHER) {
+                Utils.runOnMainThread(() -> imageView.setOnLongClickListener(button -> {
+                    openAccountSwitcher(button);
+                    return true;
+                }));
+            }
         }
         if (SHOW_TOOLBAR_SETTINGS_BUTTON && SETTING_BUTTON_ENUM_NAME.equals(enumName)) {
             if (imageView != null) {
