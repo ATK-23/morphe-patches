@@ -17,20 +17,21 @@ import app.morphe.extension.reddit.patches.DisableRefreshOnBackPatch;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch;
 import app.morphe.extension.reddit.patches.FeedFollowSwipePatch;
 import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
-import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
-import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
 import app.morphe.extension.reddit.patches.HidePinnedPostsPatch;
-import app.morphe.extension.reddit.patches.HideSearchBarLogoPatch;
+import app.morphe.extension.reddit.patches.HideSearchSectionsPatch;
 import app.morphe.extension.reddit.patches.HideTrendingShelvesPatch;
 import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.SavedHomeTabPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
+import app.morphe.extension.reddit.patches.TopBarPreview;
+import app.morphe.extension.reddit.patches.TopBarPreview.Scene;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.preference.LivePreviewPreference;
 
 @SuppressWarnings("deprecation")
 public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
@@ -56,21 +57,29 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 HideVideosForYouShelfPatch.isPatchIncluded() ||
                 HideCommunityHighlightsPatch.isPatchIncluded() ||
                 HidePinnedPostsPatch.isPatchIncluded() ||
-                HideAskButtonPatch.isPatchIncluded() ||
-                HideSearchBarLogoPatch.isPatchIncluded() ||
-                HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
+                HideSearchSectionsPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
     }
 
     @Override
     public void addPreferences(Context context) {
-        addSection(context, "morphe_feed_section_tabs_title", this::addTabsPreferences);
+        addSection(context, "morphe_feed_section_tabs_title",
+                group -> addTabsPreferences(context, group));
         addSection(context, "morphe_feed_section_refresh_title", this::addRefreshPreferences);
         addSection(context, "morphe_feed_section_shelves_title", this::addShelvesPreferences);
         addSection(context, "morphe_feed_section_search_title", this::addSearchPreferences);
     }
 
-    private void addTabsPreferences(PreferenceGroup group) {
+    private void addTabsPreferences(Context context, PreferenceGroup group) {
+        if (DisableModernHomePatch.isPatchIncluded() ||
+                HomeFeedTabsPatch.isPatchIncluded() ||
+                SavedHomeTabPatch.isPatchIncluded() ||
+                HideHomeTabsPatch.isPatchIncluded()) {
+            group.addPreference(new LivePreviewPreference(
+                    context, "morphe_home_tabs_preview",
+                    ctx -> new TopBarPreview(ctx, Scene.HOME, "morphe_home_tabs_preview")));
+        }
+
         if (DisableModernHomePatch.isPatchIncluded()) {
             addSwitches(group, Settings.DISABLE_MODERN_HOME);
         }
@@ -143,16 +152,10 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addSearchPreferences(PreferenceGroup group) {
-        if (HideAskButtonPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_ASK_BUTTON);
-        }
-
-        if (HideSearchBarLogoPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_SEARCH_BAR_LOGO);
-        }
-
-        if (HidePeopleAlsoSearchForSectionPatch.isPatchIncluded()) {
-            addSwitches(group, Settings.HIDE_PEOPLE_ALSO_SEARCH_FOR_SECTION);
+        if (HideSearchSectionsPatch.isPatchIncluded()) {
+            addSwitches(group,
+                    Settings.HIDE_PEOPLE_ALSO_SEARCH_FOR_SECTION,
+                    Settings.HIDE_FOR_YOU_SEARCH_SUGGESTIONS);
         }
 
         if (HideAnswersPreviewPatch.isPatchIncluded()) {

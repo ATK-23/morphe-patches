@@ -24,9 +24,13 @@ import java.util.List;
 import app.morphe.extension.reddit.patches.AutoCaptionsPatch;
 import app.morphe.extension.reddit.patches.AutoCaptionsPatch.CaptionEngineType;
 import app.morphe.extension.reddit.patches.AutoModeratorCommentsPatch.AutoModeratorComments;
+import app.morphe.extension.reddit.patches.AvatarShapePatch.AvatarShape;
 import app.morphe.extension.reddit.patches.CollapseAllCommentsPatch.CollapseAllScope;
 import app.morphe.extension.reddit.patches.ColorizeCommentIndentLinesPatch.CommentLinePalette;
 import app.morphe.extension.reddit.patches.ContentTypeFilterPatch.ContentType;
+import app.morphe.extension.reddit.patches.CornerStylePatch.CornerStyle;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarHeight;
+import app.morphe.extension.reddit.patches.CustomizeSearchBarPatch.SearchBarOutline;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch.ScrollSpeed;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.FrostedGlassAvailability;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassColor;
@@ -35,7 +39,9 @@ import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideViewedPostsPatch.ViewedPosts;
+import app.morphe.extension.reddit.patches.LoadingStylePatch.LoadingStyle;
 import app.morphe.extension.reddit.patches.PermanentNsfwPatch;
+import app.morphe.extension.reddit.patches.PostButtonStylePatch.PostButtonStyle;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.ButtonsAvailability;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardButtons;
 import app.morphe.extension.reddit.patches.PostCardStylePatch.PostCardStyle;
@@ -49,12 +55,15 @@ import app.morphe.extension.reddit.patches.SanitizeSharingLinksPatch.ShareLinkDo
 import app.morphe.extension.reddit.patches.ShowViewCountPatch.ViewCount;
 import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipeAction;
 import app.morphe.extension.reddit.patches.SwipePostsPatch.SwipePostsAvailability;
+import app.morphe.extension.reddit.patches.TabStylePatch.TabStyle;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch.GridColumns;
 import app.morphe.extension.reddit.patches.ThemePatch.CustomColorAvailability;
 import app.morphe.extension.reddit.patches.ThemePatch.MaterialYouStrengthAvailability;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeAccent;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeBackground;
 import app.morphe.extension.reddit.patches.ThemePatch.ThemeStrength;
+import app.morphe.extension.reddit.patches.ThemePatch.UpvoteAvailability;
+import app.morphe.extension.reddit.patches.TitleStylePatch.TitleStyle;
 import app.morphe.extension.reddit.patches.VideoPlaybackSpeedPatch.PlaybackSpeedControls;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -124,6 +133,12 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting FEED_CARDS_STACK_BLUR_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_blur_amount", 0, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final EnumSetting<PostCardStyle> POST_CARD_STYLE = new EnumSetting<>("morphe_post_card_style", PostCardStyle.REDDIT, true);
     public static final EnumSetting<PostCardButtons> POST_CARD_BUTTONS = new EnumSetting<>("morphe_post_card_buttons", PostCardButtons.FROSTED, true, new ButtonsAvailability());
+    public static final EnumSetting<PostButtonStyle> POST_BUTTON_STYLE = new EnumSetting<>("morphe_post_button_style", PostButtonStyle.REDDIT, true);
+    public static final EnumSetting<CornerStyle> CORNER_STYLE = new EnumSetting<>("morphe_corner_style", CornerStyle.REDDIT, true);
+    public static final EnumSetting<AvatarShape> AVATAR_SHAPE = new EnumSetting<>("morphe_avatar_shape", AvatarShape.REDDIT, true);
+    public static final EnumSetting<TitleStyle> TITLE_STYLE = new EnumSetting<>("morphe_title_style", TitleStyle.REDDIT, true);
+    public static final EnumSetting<LoadingStyle> LOADING_STYLE = new EnumSetting<>("morphe_loading_style", LoadingStyle.REDDIT, true);
+    public static final EnumSetting<TabStyle> TAB_STYLE = new EnumSetting<>("morphe_tab_style", TabStyle.REDDIT, true);
     public static final BooleanSetting FEED_FOLLOWS_SWIPE = new BooleanSetting("morphe_feed_follows_swipe", TRUE);
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);
@@ -147,6 +162,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting HIDE_FEED_POST_USER_AVATAR = new BooleanSetting("morphe_hide_feed_post_user_avatar", FALSE, true);
     public static final BooleanSetting HIDE_FEED_POST_USERNAME = new BooleanSetting("morphe_hide_feed_post_username", FALSE, true);
     public static final BooleanSetting HIDE_FOLLOWING_TAB = new BooleanSetting("morphe_hide_following_tab", FALSE, true, parentNot(DISABLE_MODERN_HOME));
+    public static final BooleanSetting HIDE_FOR_YOU_SEARCH_SUGGESTIONS = new BooleanSetting("morphe_hide_for_you_search_suggestions", FALSE, true);
     public static final BooleanSetting HIDE_FOR_YOU_TAB = new BooleanSetting("morphe_hide_for_you_tab", FALSE, true, parentNot(DISABLE_MODERN_HOME));
     public static final BooleanSetting HIDE_IN_APP_TOASTS = new BooleanSetting("morphe_hide_in_app_toasts", FALSE);
     public static final BooleanSetting HIDE_INTERACTIVE_POSTS = new BooleanSetting("morphe_hide_interactive_posts", FALSE, true);
@@ -192,6 +208,9 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting REMOVE_MATURE_POST_DIALOG = new BooleanSetting("morphe_remove_mature_post_dialog", FALSE, true);
     public static final BooleanSetting REMOVE_NOTIFICATION_DIALOG = new BooleanSetting("morphe_remove_notification_dialog", FALSE, true);
     public static final BooleanSetting REMOVE_NSFW_DIALOG = new BooleanSetting("morphe_remove_nsfw_dialog", FALSE, true, NSFW_NOT_PERMANENTLY_DISABLED);
+    public static final EnumSetting<SearchBarHeight> SEARCH_BAR_HEIGHT = new EnumSetting<>("morphe_search_bar_height", SearchBarHeight.DEFAULT, true);
+    public static final EnumSetting<SearchBarOutline> SEARCH_BAR_OUTLINE = new EnumSetting<>("morphe_search_bar_outline", SearchBarOutline.ORIGINAL, true);
+    public static final StringSetting SEARCH_BAR_TEXT = new StringSetting("morphe_search_bar_text", "", true);
     public static final BooleanSetting SEARCH_HIDDEN_PROFILES = new BooleanSetting("morphe_search_hidden_profiles", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_ACTIVITY = new BooleanSetting("morphe_show_hidden_profile_activity", FALSE);
     public static final BooleanSetting SHOW_HIDDEN_PROFILE_NOTICE = new BooleanSetting("morphe_show_hidden_profile_notice", TRUE, parent(SHOW_HIDDEN_PROFILE_ACTIVITY));
@@ -222,6 +241,7 @@ public class Settings extends BaseSettings {
     public static final StringSetting THEME_LIGHT_SECONDARY_COLOR = new StringSetting("morphe_theme_light_secondary_color", "#E4DCCB", true, new CustomColorAvailability(THEME_LIGHT_SECONDARY));
     public static final EnumSetting<ThemeStrength> THEME_MATERIAL_YOU_STRENGTH = new EnumSetting<>("morphe_theme_material_you_strength", ThemeStrength.MEDIUM, true, new MaterialYouStrengthAvailability(THEME_DARK, THEME_DARK_CANVAS, THEME_DARK_SECONDARY, THEME_LIGHT, THEME_LIGHT_CANVAS, THEME_LIGHT_SECONDARY));
     public static final BooleanSetting THEME_LOGO = new BooleanSetting("morphe_theme_logo", FALSE, true);
+    public static final BooleanSetting THEME_UPVOTE = new BooleanSetting("morphe_theme_upvote", FALSE, true, new UpvoteAvailability(THEME_ACCENT));
     public static final BooleanSetting VIDEO_BACKGROUND_PLAYBACK = new BooleanSetting("morphe_video_background_playback", FALSE);
     public static final BooleanSetting VIDEO_PIP = new BooleanSetting("morphe_video_pip", FALSE);
     public static final BooleanSetting VIDEO_PIP_SKIP_NSFW = new BooleanSetting("morphe_video_pip_skip_nsfw", FALSE, parentsAny(VIDEO_PIP, VIDEO_BACKGROUND_PLAYBACK));
@@ -296,10 +316,7 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<GlassSearchButtonSide> GLASS_NAVIGATION_BAR_SEARCH_SIDE = new EnumSetting<>("morphe_glass_navigation_bar_search_side", GlassSearchButtonSide.END, true,
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
-    public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true,
-            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
-    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_height", 100, true,
-            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS), parent(GLASS_NAVIGATION_BAR_TOP_TABS_GLASS)));
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_height", 100, true);
     public static final IntegerSetting GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH = new IntegerSetting("morphe_glass_navigation_bar_top_tabs_width", 100, true,
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
     public static final StringSetting GLASS_NAVIGATION_BAR_MY_PRESET = new StringSetting("morphe_glass_navigation_bar_my_preset", "");
@@ -353,6 +370,7 @@ public class Settings extends BaseSettings {
     public static final IntegerSetting RECENTLY_VISITED_LIMIT = new IntegerSetting("morphe_recently_visited_limit", RecentlyVisitedLimitPatch.DEFAULT_LIMIT, true);
     public static final BooleanSetting SETTINGS_IN_SIDEBAR = new BooleanSetting("morphe_settings_in_sidebar", TRUE, true);
 
+    private static final BooleanSetting DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true);
     private static final BooleanSetting DEPRECATED_HIDE_ANSWERS_BUTTON = new BooleanSetting("morphe_hide_answers_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_CHAT_BUTTON = new BooleanSetting("morphe_hide_chat_button", FALSE, true);
     private static final BooleanSetting DEPRECATED_HIDE_CREATE_BUTTON = new BooleanSetting("morphe_hide_create_button", FALSE, true);
@@ -436,6 +454,15 @@ public class Settings extends BaseSettings {
             DEPRECATED_HIDE_CREATE_BUTTON.resetToDefault();
             DEPRECATED_HIDE_DISCOVER_BUTTON.resetToDefault();
             DEPRECATED_HIDE_GAMES_BUTTON.resetToDefault();
+        }
+
+        // Released with the default on, so only setups that show the glass tabs now keep them.
+        if (DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.get()) {
+            if (GLASS_NAVIGATION_BAR.get() && GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get()
+                    && GLASS_NAVIGATION_BAR_TOP_TABS.get() && TAB_STYLE.get() == TabStyle.REDDIT) {
+                TAB_STYLE.save(TabStyle.GLASS);
+            }
+            DEPRECATED_GLASS_NAVIGATION_BAR_TOP_TABS_GLASS.save(FALSE);
         }
 
         // endregion
